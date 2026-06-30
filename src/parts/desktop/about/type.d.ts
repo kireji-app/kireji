@@ -1,6 +1,9 @@
 declare interface IAboutApp
  extends IApp<IDesktop, null> {
 
+ // Subparts.
+ readonly scroller: IScroller<AboutApp>
+
  // Components.
  /** Generates the base64 body of a PNG image representing the pixel pie chart used for the vintage about screen. */
  readonly drawPie(WIDTH: number, HEIGHT: number, SLICES: IPieChartSlice[], CYLINDER_HEIGHT_FRACTION: number, PITCH_FRACTION: number, YAW_FRACTION: number, WALL_SHADE: number = 127): string

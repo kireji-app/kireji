@@ -1,0 +1,14 @@
+{
+ "name": "Sound",
+ "extends": "facet",
+ "actions": {
+  "frequency-tone-to": [
+   "TONE = 69"
+  ],
+  "reverb": [
+   "DURATION = 3.5",
+   "DECAY = 2.0",
+   "GAIN = 0.44"
+  ]
+ }
+}

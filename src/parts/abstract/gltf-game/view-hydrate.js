@@ -40,3 +40,10 @@ document.addEventListener('pointerlockerror', reactivePause)
 document.addEventListener('visibilitychange', reactivePause)
 window.addEventListener('blur', reactivePause)
 window.addEventListener('focus', reactivePause)
+
+Debug.attach("update", thisGLTFGame, "toggleDebug")
+
+thisGLTFGame.disabledSound = new Sound.Wave()
+thisGLTFGame.disabledSound.duration = 0.125
+thisGLTFGame.disabledSound.tone = 40
+thisGLTFGame.disabledSound.type = "sawtooth"

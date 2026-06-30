@@ -1,0 +1,1 @@
+return Sound.context.destination

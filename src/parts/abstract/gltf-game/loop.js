@@ -28,5 +28,5 @@ thisGLTFGame.reactToKeyboardInput()
 thisGLTFGame.updateUniformBuffer()
 thisGLTFGame.render()
 
-if (thisGLTFGame.manifest.debug)
+if (Debug.arm === Debug.showDebug)
  thisGLTFGame.updateDebugView()

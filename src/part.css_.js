@@ -393,6 +393,10 @@ task-menu {
  font-size: var(--default-font-size);
 }
 
+body.hide-debug .debug {
+ display: none !important;
+}
+
 /* --- Media Elements --- */
 
 img[src^="data:image/svg+xml;inert;"] {

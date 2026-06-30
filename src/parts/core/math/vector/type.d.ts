@@ -1,31 +1,6 @@
 declare interface IVector {
 
  // Components.
- /** Creates a 2D vector. */
- readonly 2(x: number = 0, y: number = 0): Vector2
- /** Creates a 2D vector. */
- readonly xy(x: number = 0, y: number = 0): Vector2
- /** Creates a 2D vector. */
- readonly rg(r: number = 0, g: number = 0): Vector2
- /** Creates a 2D vector. */
- readonly uv(u: number = 0, v: number = 0): Vector2
- /** Creates a 3D vector. */
- readonly 3(x: number = 0, y: number = 0): Vector3
- /** Creates a 3D vector. */
- readonly xyz(x: number = 0, y: number = 0, z: number = 0): Vector3
- /** Creates a 3D vector. */
- readonly rgb(r: number = 0, g: number = 0, b: number = 0): Vector3
- /** Creates a 3D vector. */
- readonly uvp(u: number = 0, v: number = 0, p: number = 0): Vector3
- /** Creates a 4D vector. */
- readonly 4(x: number = 0, y: number = 0): Vector3
- /** Creates a 4D vector. */
- readonly xyzw(x: number = 0, y: number = 0, z: number = 0, w: number = 0): Vector4
- /** Creates a 4D vector. */
- readonly rgba(r: number = 0, g: number = 0, b: number = 0, a: number = 0): Vector4
- /** Creates a 4D vector. */
- readonly uvpq(u: number = 0, v: number = 0, p: number = 0, q: number = 0): Vector4
-
  /** Provides the length of the line connecting VECTOR_OR_NUMBER to the origin. Returns a number. */
  readonly magnitude(VECTOR_OR_NUMBER: number | Vector2 | Vector3 | Vector4): number
  /** Normalizes VECTOR_OR_NUMBER so that its magnitude is exactly 1. Returns a result of the same dimension. */
@@ -147,6 +122,32 @@ declare interface IVector {
 
  /** Creates a copy of the given vector. */
  readonly copy<TVector extends number | Vector2 | Vector3 | Vector4>(VECTOR_OR_NUMBER: TVector): TVector
+
+ // Properties.
+ /** Creates a 2D vector. */
+ readonly 2(x: number = 0, y: number = 0): Vector2
+ /** Creates a 2D vector. */
+ readonly xy(x: number = 0, y: number = 0): Vector2
+ /** Creates a 2D vector. */
+ readonly rg(r: number = 0, g: number = 0): Vector2
+ /** Creates a 2D vector. */
+ readonly uv(u: number = 0, v: number = 0): Vector2
+ /** Creates a 3D vector. */
+ readonly 3(x: number = 0, y: number = 0): Vector3
+ /** Creates a 3D vector. */
+ readonly xyz(x: number = 0, y: number = 0, z: number = 0): Vector3
+ /** Creates a 3D vector. */
+ readonly rgb(r: number = 0, g: number = 0, b: number = 0): Vector3
+ /** Creates a 3D vector. */
+ readonly uvp(u: number = 0, v: number = 0, p: number = 0): Vector3
+ /** Creates a 4D vector. */
+ readonly 4(x: number = 0, y: number = 0): Vector3
+ /** Creates a 4D vector. */
+ readonly xyzw(x: number = 0, y: number = 0, z: number = 0, w: number = 0): Vector4
+ /** Creates a 4D vector. */
+ readonly rgba(r: number = 0, g: number = 0, b: number = 0, a: number = 0): Vector4
+ /** Creates a 4D vector. */
+ readonly uvpq(u: number = 0, v: number = 0, p: number = 0, q: number = 0): Vector4
 }
 
 declare class Vector2 {
@@ -194,7 +195,7 @@ declare class Vector4
 
 declare type IVectorOperation = (a: number, b?: number) => number
 
-/** A utility part for creating and manipulating arbitrary-length vectors. Any object with entirely numeric values can be treated as a vector. */
+/** A utility part for creating and manipulating vectors. */
 declare const Vector: IVector
 type Vector = T
 

@@ -50,6 +50,8 @@ declare interface IGLTFGame<TOwner>
  readonly currentTurnSpeed: number
  readonly canvasSizeChanged: boolean
  readonly renderPassDefinitions: GPURenderPassDefinition[]
+ /** The sound that plays when the player uses the action button with no interactive object in focus. */
+ readonly disabledSound?: SoundWave
 }
 
 declare interface IGLTFGameManifest
@@ -67,6 +69,7 @@ declare interface IGLTFGameManifest
 
 declare interface GPURenderPassDefinition {
  readonly indexCount: number
+ readonly instanceCount: number
  readonly vertexBuffers: [
   slot: GPUIndex32,
   buffer:

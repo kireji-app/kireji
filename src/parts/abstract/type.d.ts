@@ -9,6 +9,7 @@ declare interface IAbstract
  readonly comingSoon: IComingSoonApp<IAbstract>
  readonly error: IErrorApp<IAbstract>
  readonly facet: IFacet<IAbstract, null>
+ readonly gltfGame: IGLTFGame<IAbstract>
  readonly issue: ITrackedIssue<IAbstract>
  readonly match: IMatch<IAbstract, null>
  readonly walkable: IWalkable<IAbstract>

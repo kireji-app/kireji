@@ -175,6 +175,8 @@ interface GLTFNode {
 interface GLTFScene {
  nodes: number[]
  name?: string
+ /** A runtime property that stores the array of node transforms around each mesh in the scene. */
+ transformsMap: Map<number, IMatrix4[]>
 }
 
 // ── Root glTF document ────────────────────────────────────────────────────────

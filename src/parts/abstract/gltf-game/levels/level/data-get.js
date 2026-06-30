@@ -66,6 +66,28 @@ const data = {
  gltf: json
 }
 
+for (const scene of json.scenes) {
+ scene.transformsMap = new Map()
+
+ const gatherNodeTransforms = (nodeIndex, parentWorld) => {
+  const node = json.nodes[nodeIndex]
+  const local = node.matrix ? Matrix.fromColumnMajor(node.matrix) : Matrix.compose(node.translation, node.rotation, node.scale)
+  const world = parentWorld ? Matrix.chain(local, parentWorld) : local
+
+  if (node.mesh !== undefined) {
+   if (!scene.transformsMap.has(node.mesh))
+    scene.transformsMap.set(node.mesh, [])
+   scene.transformsMap.get(node.mesh).push(world)
+  }
+
+  for (const child of node.children ?? [])
+   gatherNodeTransforms(child, world)
+ }
+
+ for (const rootIndex of scene.nodes)
+  gatherNodeTransforms(rootIndex, null)
+}
+
 const walkableIndices = json.meshes.reduce((indices, mesh, index) => {
  if (mesh.name.startsWith('walkable_'))
   indices.push(index)

@@ -30,7 +30,7 @@ for (const renderPassDefinition of thisGLTFGame.renderPassDefinitions) {
  pass.setBindGroup(0, renderPassDefinition.bindGroup)
  pass.setIndexBuffer(renderPassDefinition.indexBuffer, renderPassDefinition.indexArray instanceof Uint32Array ? 'uint32' : 'uint16')
  renderPassDefinition.vertexBuffers.forEach((buffer, index) => pass.setVertexBuffer(index, buffer))
- pass.drawIndexed(renderPassDefinition.indexCount)
+ pass.drawIndexed(renderPassDefinition.indexCount, renderPassDefinition.instanceCount)
 }
 pass.end()
 Graphics.device.queue.submit([encoder.finish()])

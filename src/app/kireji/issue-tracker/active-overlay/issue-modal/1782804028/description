@@ -1,0 +1,7 @@
+Right now, only one scene (scene 0) is usable for each GLTF. This wastes the potential of having the scenes represent different levels so that a single GLTF can represent an entire game and geometry instances can be rightly shared between levels.
+
+Also, right now, the very first walkable mesh in the mesh list is used as the sole walkable collision surface for a GLTF game. Instead, scene transitions should be used to switch between multiple walkable meshes.
+
+Further, walkable meshes must currently have all of their transforms applied in order for collision to be in the correct position in the game. This should be changed to support transforms on collision nodes.
+
+Also, multiple collision meshes in a single scene should be aggregated into a single collision mesh space. Take note that multiple instances of the same collision mesh might be used across multiple scenes and it might make sense and save space to incorperate the scene and transform into the game state so that there is only one runtime copy of each triangle collision mesh while at the same time there is a walkable mesh transform matrix which can be multiplied by the geometry along with the camera matrix.

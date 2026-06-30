@@ -1,0 +1,1 @@
+return 440 * Math.pow(2, (TONE - 69) / 12)

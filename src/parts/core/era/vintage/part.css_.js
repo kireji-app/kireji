@@ -345,7 +345,9 @@ tray- {
 }
 
 #clock-tray-item {
+ white-space: nowrap;
  overflow: hidden;
+ width: max-content;
 }
 
 #clock-tray-item,

@@ -1,11 +1,13 @@
 thisGLTFGame.loading = true
 
 // Create new level buffers, pipeline, bind group and render pass definitions.
-const { gltf } = thisGLTFGame.levels.arm
+const gltf = thisGLTFGame.levels.arm.gltf
 
 thisGLTFGame.renderPassDefinitions.length = 0
 
-for (const mesh of gltf.meshes) {
+for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transformsMap) {
+
+ const mesh = gltf.meshes[meshIndex]
 
  if (mesh.name.startsWith("walkable_"))
   continue
@@ -161,11 +163,16 @@ for (const mesh of gltf.meshes) {
    },
   })
 
+  // ------
 
+  const instanceData = new Float32Array(instanceMatrices.length * 16)
+  instanceMatrices.forEach((m, i) => instanceData.set(m.data, i * 16))
+  const instanceBuffer = Graphics.createBuffer(instanceData, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST)
   thisGLTFGame.renderPassDefinitions.push({
    vertexBuffers,
    pipeline,
    indexCount: indexArray.length,
+   instanceCount: instanceMatrices.length,
    indexBuffer: Graphics.createBuffer(indexArray, GPUBufferUsage.INDEX | GPUBufferUsage.COPY_DST),
    bindGroup: Graphics.device.createBindGroup({
     layout: pipeline.getBindGroupLayout(0),
@@ -173,6 +180,7 @@ for (const mesh of gltf.meshes) {
      { binding: 0, resource: { buffer: thisGLTFGame.uniformBuffer } },
      { binding: 1, resource: gpuTexture.createView() },
      { binding: 2, resource: gpuSampler },
+     { binding: 3, resource: { buffer: instanceBuffer } },
     ]
    }),
    indexArray

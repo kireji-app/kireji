@@ -1,0 +1,1 @@
+Add a global debug part. Control it via a toggle in the About app. It should enable things like the debug map overlay for Orbital and position overlays for both walkable games. It should also toggle the FPS meter in the task bar tray.

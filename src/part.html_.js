@@ -11,6 +11,8 @@ if (_.includeEra !== "none")
 if (_.includeColor !== 'none')
  classes.push(Color.arm.key)
 
+classes.push(Debug.arm.key)
+
 if (includeMenu)
  classes.push(Menu.classes)
 

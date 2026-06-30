@@ -1,4 +1,5 @@
 {
  "name": "Stats",
- "extends": "item.."
+ "extends": "item..",
+ "debug": true
 }

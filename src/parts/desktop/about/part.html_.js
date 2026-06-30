@@ -1,4 +1,4 @@
-return (
+return AboutApp.scroller.wrap(
  /* html */`<section class=update-control>
  <h2>Version</h2>
  <span class=version tabIndex=0>
@@ -40,5 +40,10 @@ return (
   <div class=capacity><span class="label">Capacity:</span><span>${AboutApp.maxURLLength} ch</span></div>
  </section>
 </section>`
+ ) + (
+  /* html */`<section class=developer-tools>
+ <h2>Developer Tools</h2>
+  ${Debug["part.html"]}
+ </section>`
  )
 )
