@@ -3,7 +3,7 @@
  "abstract": true,
  "actions": {
   "RID-set": [
-   "NEW_RID",
+   "RID_IN",
    "DELTA = false",
    "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
   ],
@@ -16,14 +16,17 @@
    "DEPTH"
   ],
   "RID-distribute": [
-   "NEW_RID",
+   "RID_IN",
    "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
   ],
   "RID-update": [
-   "NEW_RID"
+   "RID_IN"
   ],
   "RID-model-to": [
    "MODEL"
+  ],
+  "RID-model-from": [
+   "RID_IN"
   ],
   "filter": [
    "FILTER_FUNCTION"

@@ -1,3 +1,6 @@
+if (MODEL === null)
+ return -1n
+
 const validTabs = []
 
 let activeTabRID = BigInt(MODEL.activeTabIndex ?? 0)

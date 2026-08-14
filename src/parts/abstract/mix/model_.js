@@ -1,3 +1,6 @@
+if (thisMix.disabled)
+ return null
+
 const model = {}
 
 for (const factor of thisMix)

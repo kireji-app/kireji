@@ -11,7 +11,9 @@
   "ray-cast": [
    "FORCE_VECTOR",
    "DELTA_TIME",
-   "ENABLE_SLIDING"
+   "ENABLE_SLIDING",
+   "ENABLED_GRAVITY",
+   "MAX_CLIMB"
   ]
  }
 }

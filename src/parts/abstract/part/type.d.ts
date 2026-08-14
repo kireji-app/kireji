@@ -65,6 +65,8 @@ declare interface IPart<TOwner, TSubpart>
  readonly map(MAP_FUNCTION: (subpart: TSubpart, index: number, part: IPart<TOwner, TSubpart>) => TResult): TResult[]
  /** Converts the given model to an RID without modifying the state of the part. */
  readonly modelToRID(MODEL: any): bigint
+ /** Converts the given RID to a model without modifying the state of the part. */
+ readonly modelFromRID(RID_IN: bigint): any
  /** A URI-encoded svg data segment that can represent the bounding box of a part image but is small enough to be inlined in image-heavy server-rendered views. */
  readonly placeholderImage(IMAGE_NAME: string): string
  /** A css variable representing the absolute css name of the given image, traversing the prototype chain if necessary. */
@@ -73,28 +75,30 @@ declare interface IPart<TOwner, TSubpart>
  readonly setModel(MODEL: any, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false)
  /** Sets the RID on the part to match the landing model (or RID 0n, if the part is not mentioned in the landing model). */
  readonly resetModel(MODEL: any, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false)
+ /** Returns the part's default model if defined in the landing model. Otherwise, returns the model corresponding to RID 0n. */
+ readonly defaultModel: any
  /** Sets the part's RID, propagating it leafward and rootward and updating all views.
   * 
-  * If DELTA is true, NEW_RID is added to the part's current RID.
+  * If DELTA is true, RID_IN is added to the part's current RID.
   * 
   * If SKIP_RUNTIME_STATE_DISTRIBUTION is true, the distribution flow will skip setting certain properties. It is assumed that these properties are being managed elsewhere. This is useful when a part's runtime state precision is greater than it's cardinality ("lossy" parts). */
- readonly setRID(NEW_RID: bigint, DELTA: boolean = false, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): void
+ readonly setRID(RID_IN: bigint, DELTA: boolean = false, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): void
  /** Recomputes and then updates the part's RID in response to a change in the the given subpart's RID.
   * 
   * If the part has a parent, it calls collectRID on that parent, passing the signal rootward.
   * 
   * If DEPTH is a number greater than 0, the signal only propagates that many times (including the part itself). */
  readonly collectRID(SUBPARTS: TSubpart[], DEPTH: number): void
- /** Updates the part's RID to NEW_RID and then recomputes all subpart RIDs to match.
+ /** Updates the part's RID to RID_IN and then recomputes all subpart RIDs to match.
   * 
   * For any active subparts, it calls distributeRID on them, passing the signal leafward.
   * 
   * To avoid redistributing the same RID, **check for RID changes *before* calling distributeRID**. */
- readonly distributeRID(NEW_RID: bigint, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): void
+ readonly distributeRID(RID_IN: bigint, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): void
  /** If RID is in the part's range, sets the part to that RID while caching information about the previous RID. Otherwise, throws an error.
   * 
   * This action is called by both collectRID and distributeRID. It does not propagate the RID or update any views. */
- readonly updateRID(NEW_RID: bigint): void
+ readonly updateRID(RID_IN: bigint): void
  /** Creates all the references the ecosystem needs to react to user interaction that couldn't be established by the server- or offline-server-rendered snapshot. This may also be called by parts that have just been enabled, especially if their `addView()` action relies on introducing the snippet into the DOM that they introduce into the snapshot. */
  readonly hydrateView(): void
  /** Adds view elements and references which the part needs to have across its entire non-negative RID range. It is called whenever the part's RID becomes non-negative and when a snapshot first hydrates. */
@@ -237,8 +241,8 @@ declare function base(...args): any
 declare function recurse(...args): any
 /** Sets the current ecosystem RID and host app as the undo point (the state the back button will return to). */
 declare function setUndoPoint(): void
-/** The current incoming RID argument. @remarks Available within distributeRID, setRID and updateRID actions only. */
-declare const NEW_RID: bigint
+/** The current incoming RID argument. @remarks Available within distributeRID, setRID, updateRID and modelFromRID actions only. */
+declare const RID_IN: bigint
 /** The part on which an event occurred. @remarks Where available as an argument passed to a part listener callback. */
 declare const SENDER: IPartAny
 /** If on the client, returns whether or not the server-rendered view has been taken over by the client front-end framework. */

@@ -1,3 +1,6 @@
+if (MODEL === null)
+ return -1n
+
 const resultRID = BigInt(MODEL)
 
 if (resultRID >= thisPart.cardinality || resultRID < 0n)

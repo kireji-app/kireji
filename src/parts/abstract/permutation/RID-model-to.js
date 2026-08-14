@@ -1,3 +1,6 @@
+if (MODEL === null)
+ return -1n
+
 const validInstances = []
 
 for (let i = 0n; i < MODEL.instances.length; i++) {

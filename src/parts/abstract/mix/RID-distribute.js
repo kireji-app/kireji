@@ -1,6 +1,6 @@
-thisMix.updateRID(NEW_RID)
+thisMix.updateRID(RID_IN)
 
-if (NEW_RID === -1n) {
+if (RID_IN === -1n) {
  for (const factor of thisMix)
   factor.distributeRID(-1n, SKIP_RUNTIME_STATE_DISTRIBUTION)
 } else {
@@ -9,11 +9,11 @@ if (NEW_RID === -1n) {
  for (let i = factors.length - 1; i >= 0; i--) {
   const factor = factors[i]
   const placeValue = thisMix.placeValues.get(factor)
-  const rid = NEW_RID / placeValue
+  const rid = RID_IN / placeValue
 
   if (factor.rid !== rid)
    factor.distributeRID(rid, SKIP_RUNTIME_STATE_DISTRIBUTION)
 
-  NEW_RID %= placeValue
+  RID_IN %= placeValue
  }
 }

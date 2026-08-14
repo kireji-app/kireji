@@ -1,4 +1,4 @@
-thisPart.updateRID(NEW_RID)
+thisPart.updateRID(RID_IN)
 
 const subparts = [...thisPart]
 

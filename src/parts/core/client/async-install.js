@@ -20,7 +20,7 @@ if (_.command === "debug") {
  }
 }
 
-logScope(0, "Finalizing Hydration", log => {
+logScope(1, "Finalizing Hydration", log => {
 
  log("Defining Client-Only Methods, Globals and Default Listeners")
  Object.assign(globalThis, {

@@ -1,6 +1,6 @@
-thisGLTFGameCameraX.updateRID(NEW_RID)
+thisGLTFGameCameraX.updateRID(RID_IN)
 
 if (SKIP_RUNTIME_STATE_DISTRIBUTION)
  return
 
-thisGLTFGameCameraX.smooth = Number(NEW_RID) / 10 - 90
+thisGLTFGameCameraX.smooth = Number(RID_IN) / 10 - 90

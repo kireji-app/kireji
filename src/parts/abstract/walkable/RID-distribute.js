@@ -1,4 +1,4 @@
-thisWalkable.updateRID(NEW_RID)
+thisWalkable.updateRID(RID_IN)
 
 if (SKIP_RUNTIME_STATE_DISTRIBUTION)
  return
@@ -15,9 +15,9 @@ thisWalkable.triIndex = (() => {
   const triData = thisWalkable.triTable[mid]
   const nextTriData = thisWalkable.triTable[mid + 1]
 
-  if (NEW_RID < triData.offset)
+  if (RID_IN < triData.offset)
    high = mid - 1
-  else if (nextTriData && NEW_RID >= nextTriData.offset)
+  else if (nextTriData && RID_IN >= nextTriData.offset)
    low = mid + 1
   else
    return mid
@@ -27,7 +27,7 @@ thisWalkable.triIndex = (() => {
  return 0
 })()
 
-NEW_RID -= thisWalkable.triTable[thisWalkable.triIndex].offset
+RID_IN -= thisWalkable.triTable[thisWalkable.triIndex].offset
 
 // Embedded match can become binary search later.
 for (const row of thisWalkable.triTable[thisWalkable.triIndex].rows) {
@@ -37,9 +37,12 @@ for (const row of thisWalkable.triTable[thisWalkable.triIndex].rows) {
 
  const rowWidth = BigInt(row.xyRange.max.x - row.xyRange.min.x + 1)
 
- if (NEW_RID < row.offset + rowWidth) {
-  thisWalkable.position.x = row.xyRange.min.x + Number(NEW_RID - row.offset)
+ if (RID_IN < row.offset + rowWidth) {
+  thisWalkable.position.x = row.xyRange.min.x + Number(RID_IN - row.offset)
   thisWalkable.position.z = row.z
+  const t = (thisWalkable.position.x - row.xyRange.min.x) / Number(row.cardinality)
+  thisWalkable.position.y = row.xyRange.min.y + t * (row.xyRange.max.y - row.xyRange.min.y)
+
   break
  }
 }

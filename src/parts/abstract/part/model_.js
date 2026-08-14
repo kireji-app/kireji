@@ -1,1 +1,1 @@
-return RID.toHash(thisPart.rid)
+return thisPart.modelFromRID(thisPart.rid)

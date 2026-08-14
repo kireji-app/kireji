@@ -1,33 +1,33 @@
-KirejiTabGroup.updateRID(NEW_RID)
+KirejiTabGroup.updateRID(RID_IN)
 
 if (SKIP_RUNTIME_STATE_DISTRIBUTION)
  return
 
 // Extract the number of open tabs.
 const numberOfTabsOpen = (() => {
- let estimate = KirejiTabGroup.tabBitDepths[NEW_RID.toString(2).length]
- if (NEW_RID < KirejiTabGroup.tabOffsets[estimate])
+ let estimate = KirejiTabGroup.tabBitDepths[RID_IN.toString(2).length]
+ if (RID_IN < KirejiTabGroup.tabOffsets[estimate])
   estimate--
- else if (NEW_RID >= KirejiTabGroup.tabOffsets[estimate + 1n])
+ else if (RID_IN >= KirejiTabGroup.tabOffsets[estimate + 1n])
   estimate++
- NEW_RID -= KirejiTabGroup.tabOffsets[estimate]
+ RID_IN -= KirejiTabGroup.tabOffsets[estimate]
  return estimate
 })()
 
 // Extract the per-tab payload data.
-let payloadRID = NEW_RID % KirejiTabGroup.payloadSizes[numberOfTabsOpen]
-NEW_RID /= KirejiTabGroup.payloadSizes[numberOfTabsOpen]
+let payloadRID = RID_IN % KirejiTabGroup.payloadSizes[numberOfTabsOpen]
+RID_IN /= KirejiTabGroup.payloadSizes[numberOfTabsOpen]
 
 // Extract the permutation data.
-let permutationRID = NEW_RID % KirejiTabGroup.permutationSizes[numberOfTabsOpen]
-NEW_RID /= KirejiTabGroup.permutationSizes[numberOfTabsOpen]
+let permutationRID = RID_IN % KirejiTabGroup.permutationSizes[numberOfTabsOpen]
+RID_IN /= KirejiTabGroup.permutationSizes[numberOfTabsOpen]
 
 // Extract the index of the active tab.
-KirejiTabGroup.activeTabIndex = numberOfTabsOpen === 0n ? null : Number(NEW_RID % numberOfTabsOpen)
-NEW_RID /= (numberOfTabsOpen === 0n ? 1n : numberOfTabsOpen)
+KirejiTabGroup.activeTabIndex = numberOfTabsOpen === 0n ? null : Number(RID_IN % numberOfTabsOpen)
+RID_IN /= (numberOfTabsOpen === 0n ? 1n : numberOfTabsOpen)
 
 // Extract the index of the preview tab.
-KirejiTabGroup.previewTabIndex = NEW_RID === numberOfTabsOpen ? null : Number(NEW_RID)
+KirejiTabGroup.previewTabIndex = RID_IN === numberOfTabsOpen ? null : Number(RID_IN)
 
 // Conditionally extract the file data for each of the open tabs.
 if (numberOfTabsOpen !== KirejiTabGroup.openTabs.length || KirejiTabGroup.permutationRID !== permutationRID || KirejiTabGroup.payloadRID !== payloadRID) {

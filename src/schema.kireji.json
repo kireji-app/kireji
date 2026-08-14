@@ -189,6 +189,14 @@
   "gitHubRepo": {
    "description": "The URL to a git repository where the project can be explored. Used by the built-in framework apps for creating external links.",
    "type": "string"
+  },
+  "modelTestDepth": {
+   "description": "The integer number of random RID tests to apply to each instance part during the model and route assignment phase of build validation.",
+   "type": "string"
+  },
+  "indexTestDepth": {
+   "description": "The integer number of random RIDs to assign to the ecosystem during the index fetching phase of build validation.",
+   "type": "string"
   }
  },
  "required": [],

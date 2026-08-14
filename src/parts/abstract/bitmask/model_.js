@@ -1,3 +1,6 @@
+if (thisBitmask.disabled)
+ return null
+
 const model = []
 
 for (const selectedNode of thisBitmask.selectedNodes)

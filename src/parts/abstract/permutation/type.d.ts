@@ -11,9 +11,9 @@ declare interface IPermutation<TOwner, TInstance, TModel, TSubject>
  /** Sets the part's RID based on the current distributed instance data by adding and multiplying cached properties, recomputing them if RECOMPUTE_INSTANCES is true. */
  readonly recomputeRID(RECOMPUTE_INSTANCES: boolean = false): bigint
  /** Takes the instance-specific recovered subject index and payload RID and returns an instance. */
- readonly distributeInstanceRID(SUBJECT_INDEX: bigint, NEW_RID: bigint): TInstance
+ readonly distributeInstanceRID(SUBJECT_INDEX: bigint, RID_IN: bigint): TInstance
  /** Takes the given instance and turns it into a payload RID which will then be mixed with the permutation's combined payload RID. */
- readonly collectInstanceRID(SUBJECT_INDEX: bigint, NEW_RID: bigint): TInstance
+ readonly collectInstanceRID(SUBJECT_INDEX: bigint, RID_IN: bigint): TInstance
  /** Takes the given instance and returns its corresponding subject which can then be indexed and ranked to determine the permutation RID. */
  readonly instanceToSubject(INSTANCE: TInstance): bigint | number
  /** Returns the full array of subjects from which the permutation will be made. It will then be cached as `permutation.superset`. */

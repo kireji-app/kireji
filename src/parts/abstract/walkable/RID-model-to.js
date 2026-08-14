@@ -1,3 +1,6 @@
+if (MODEL === null)
+ return -1n
+
 const triIndex = thisWalkable.triThatContainsPoint(MODEL)
 const triData = thisWalkable.triTable[triIndex]
 const row = triData.rows[Math.floor(MODEL.z) - triData.zRange.min]

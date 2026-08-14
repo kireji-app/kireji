@@ -1,3 +1,6 @@
+if (MODEL === null)
+ return -1n
+
 const isString = typeof MODEL === "string"
 
 if (!isString && typeof MODEL !== "object")

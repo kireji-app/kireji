@@ -1,0 +1,1 @@
+throw error(`can't find action "${componentKey}"`)

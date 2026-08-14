@@ -1,3 +1,6 @@
+if (MODEL === null)
+ return -1n
+
 if (typeof MODEL !== "object")
  throw error(`unsupport model type "${typeof MODEL}"`)
 

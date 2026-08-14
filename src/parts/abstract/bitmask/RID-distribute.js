@@ -1,4 +1,4 @@
-thisBitmask.updateRID(NEW_RID)
+thisBitmask.updateRID(RID_IN)
 
 if (SKIP_RUNTIME_STATE_DISTRIBUTION)
  return

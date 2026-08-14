@@ -1,26 +1,26 @@
-thisPermutation.updateRID(NEW_RID)
+thisPermutation.updateRID(RID_IN)
 
 if (SKIP_RUNTIME_STATE_DISTRIBUTION)
  return
 
 // Extract the number of instances.
 const instanceCount = (() => {
- let estimate = thisPermutation.instanceBitDepths[NEW_RID.toString(2).length]
- if (NEW_RID < thisPermutation.instanceOffsets[estimate])
+ let estimate = thisPermutation.instanceBitDepths[RID_IN.toString(2).length]
+ if (RID_IN < thisPermutation.instanceOffsets[estimate])
   estimate--
- else if (NEW_RID >= thisPermutation.instanceOffsets[estimate + 1n])
+ else if (RID_IN >= thisPermutation.instanceOffsets[estimate + 1n])
   estimate++
- NEW_RID -= thisPermutation.instanceOffsets[estimate]
+ RID_IN -= thisPermutation.instanceOffsets[estimate]
  return estimate
 })()
 
 // Extract the per-instance payload data.
-let payloadRID = NEW_RID % thisPermutation.payloadSizes[instanceCount]
-NEW_RID /= thisPermutation.payloadSizes[instanceCount]
+let payloadRID = RID_IN % thisPermutation.payloadSizes[instanceCount]
+RID_IN /= thisPermutation.payloadSizes[instanceCount]
 
 // Extract the thisPermutation data.
-let permutationRID = NEW_RID % thisPermutation.permutationSizes[instanceCount]
-NEW_RID /= thisPermutation.permutationSizes[instanceCount]
+let permutationRID = RID_IN % thisPermutation.permutationSizes[instanceCount]
+RID_IN /= thisPermutation.permutationSizes[instanceCount]
 
 // Conditionally extract the data about the instance thisPermutation.
 if (instanceCount !== thisPermutation.instances.length || thisPermutation.permutationRID !== permutationRID || thisPermutation.payloadRID !== payloadRID) {
@@ -36,11 +36,11 @@ if (instanceCount !== thisPermutation.instances.length || thisPermutation.permut
 
   // Use mix-based logic to extract the current instances's availability-based subject index.
   const permutationFactorOfCurrentInstanceIndex = thisPermutation.getPermutationFactor(instanceCount, currentInstanceIndex)
-  const availabilityIndexOfActiveInstanceSubject = permutationRID / permutationFactorOfCurrentInstanceIndex
+  const lehmerCode = permutationRID / permutationFactorOfCurrentInstanceIndex
   permutationRID %= permutationFactorOfCurrentInstanceIndex
 
   // Use the Fenwick tree to obtain the true index of the instance's subject in the list of all subjects.
-  const trueIndexOfActiveInstanceSubject = fenwick.indexOfPartialSum(availabilityIndexOfActiveInstanceSubject)
+  const trueIndexOfActiveInstanceSubject = fenwick.indexOfPartialSum(lehmerCode)
 
   // Consume that index of the Fenwick tree in preparation for the next iteration.
   fenwick.remove(trueIndexOfActiveInstanceSubject)

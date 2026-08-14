@@ -1,3 +1,6 @@
+if (KirejiTabGroup.disabled)
+ return null
+
 return {
  activeTabIndex: KirejiTabGroup.activeTabIndex,
  previewTabIndex: KirejiTabGroup.previewTabIndex,

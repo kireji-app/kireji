@@ -52,7 +52,7 @@ declare function define<T>(part: T, definition: IRuntimePropertyDefinitions<T>):
 declare const environment: "client" | "offline-server" | "node-main" | "node-module"
 /** A map that provides information about whether a subject was defined in the project repository (true) or only in the kireji framework package (false). */
 declare const metadata: Map<string, boolean>
-/** The immutable list of every part of the root space, in order of when the were reached during recursive part hydration. */
+/** The immutable list of every part of the root space, in order of when they were reached during recursive part hydration. */
 declare const allParts: IPartAny[]
 /** A host-keyed map of all parts in the ecosystem. */
 declare const partsByHost: Record<string, IPartAny>
@@ -105,6 +105,10 @@ declare interface IEcosystem
  readonly "kirejiVersion": string
  /** The automatically generated HTTP identifier for the build. */
  readonly "ETag": string
+ /** A string representing the integer number of random RID tests to apply to each model during validation. */
+ readonly "modelTestDepth": string
+ /** A string representing the integer number of random RID tests to assign to the ecosystem during index fetching validation. */
+ readonly "indexTestDepth": string
  /** The current unix timestamp, acquired using the high-precision performance.now() + performance.timeOrigin. */
  readonly "now": DOMHighResTimeStamp
  /** A stylesheet containing CSS variables with `url()` values that correspond to images. Used to seamlessly hand-off image rendering from the server-rendered page to the client-rendered page without modifying the DOM. */
@@ -317,10 +321,15 @@ declare type IRuntimePropertyDefinitions<T> = {
 }
 
 declare type IRuntimePropertyDefinition<TOwner, TValue> = {
+ /** A function which will be called immediately and whose return value will be assigned to the target object property. Inside this function, `this` refers to the object on which `define` is being called. This method will be called before moving on to the next property definition in the `define` call so that all properties that were defined before this property (including those properties that appear above this property in the same `define` call, even if they are also defined using `resolve`) are accessible inside this function at the time it is called. */
  resolve(this: TOwner): TValue
+ /** The value that will be assigned to the target object property. */
  readonly value?: TValue
+ /** Whether or not the value can be changed later. */
  readonly writable?: boolean
+ /** Whether or not the property can be redefined later. */
  readonly configurable?: boolean
+ /** If true, adds this property as a new serializable property. Do not define enumerable properties except at build-time and only while running on the server and only for string-valued properties. The resulting value will be treated as if it were a file in the project's git respository. */
  readonly enumerable: never
 }
 

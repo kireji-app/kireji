@@ -2,7 +2,7 @@ declare interface IDesktop
  extends IPartsApp {
 
  // Subparts.
- readonly about: AboutApp
+ readonly about: IAboutApp
  readonly icons?: IDesktopIcons
 }
 

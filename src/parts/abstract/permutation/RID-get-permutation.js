@@ -11,14 +11,14 @@ for (let currentInstanceIndex = 0n; currentInstanceIndex < instanceCount; curren
  const trueIndexOfActiveInstanceSubject = BigInt(thisPermutation.superset.indexOf(thisPermutation.instanceToSubject(INSTANCES[currentInstanceIndex])))
 
  // Use the Fenwick tree to obtain the availability-based index of the tab subject in the list of remaining subjects.
- const availabilityIndexOfActiveInstanceSubject = fenwick.partialSum(trueIndexOfActiveInstanceSubject - 1n)
+ const lehmerCode = fenwick.partialSum(trueIndexOfActiveInstanceSubject - 1n)
 
  // Consume that index of the Fenwick tree in preparation for the next iteration.
  fenwick.remove(trueIndexOfActiveInstanceSubject)
 
  // Use mix-based logic to compile this index with the rest.
  const permutationFactorOfCurrentInstanceIndex = thisPermutation.getPermutationFactor(instanceCount, currentInstanceIndex)
- permutationRID += availabilityIndexOfActiveInstanceSubject * permutationFactorOfCurrentInstanceIndex
+ permutationRID += lehmerCode * permutationFactorOfCurrentInstanceIndex
 }
 
 return permutationRID

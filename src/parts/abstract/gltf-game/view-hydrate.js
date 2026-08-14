@@ -45,5 +45,8 @@ Debug.attach("update", thisGLTFGame, "toggleDebug")
 
 thisGLTFGame.disabledSound = new Sound.Wave()
 thisGLTFGame.disabledSound.duration = 0.125
-thisGLTFGame.disabledSound.tone = 40
-thisGLTFGame.disabledSound.type = "sawtooth"
+thisGLTFGame.disabledSound.tone = 52
+thisGLTFGame.disabledSound.attack = 0.05
+thisGLTFGame.disabledSound.decay = 0.1
+thisGLTFGame.disabledSound.sustain = 0
+thisGLTFGame.disabledSound.type = "sine"

@@ -346,9 +346,9 @@ function ƒ(_) {
     return
   }
   buildLog(`
- ╭┈┈┈┈┈┈┈┈┈┈┈ BOOT BEGINNING ┈┈┈┈┈┈┈┈┈┈┈╮
- ┊ Booting the Kireji Web Framework.    ┊
- ╰┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈╯`
+╭┈┈┈┈┈┈┈┈┈┈┈ BOOT BEGINNING ┈┈┈┈┈┈┈┈┈┈┈╮
+┊ Booting the Kireji Web Framework.    ┊
+╰┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈╯`
   )
   if (environment === "node-main") {
    // Merge and pack the source code directory structure.
@@ -357,18 +357,21 @@ function ƒ(_) {
    const stats = { fileCount: 0, partCount: 0, ignoreCount: 0 }
    const { readdirSync: readFolder, readFileSync: readFile, existsSync: exists } = require("fs")
    const { resolve } = require("path")
-   logScope(1, "Merging Configurations", configLog => {
-    for (const key in _) {
-     const value = _[key]
-     if (typeof value !== "string")
-      throw new TypeError(`Internal Error: found framework default config parameter that was not a string (typeof "${key}" === ${typeof value}).`)
-     if (key.includes("."))
-      throw new TypeError(`Internal Error: found framework default config parameter that is named like a file ("${key}"). Config parameters are not files.`)
-     _.metadata.set("/" + key, false)
-    }
-    const projectConfigPath = resolve(__dirname, "../../../src/kireji.json")
-    if (exists(projectConfigPath)) {
-     const projectConfig = require(projectConfigPath)
+   for (const key in _) {
+    const value = _[key]
+    if (typeof value !== "string")
+     throw new TypeError(`Internal Error: found framework default config parameter that was not a string (typeof "${key}" === ${typeof value}).`)
+    if (key.includes("."))
+     throw new TypeError(`Internal Error: found framework default config parameter that is named like a file ("${key}"). Config parameters are not files.`)
+    _.metadata.set("/" + key, false)
+   }
+   const projectConfigPath = resolve(__dirname, "../../../src/kireji.json")
+   if (exists(projectConfigPath)) {
+    const projectConfig = require(projectConfigPath)
+    // Ensure correct verbosity gating of the following logScope call.
+    if ("verbosity" in projectConfig)
+     _.verbosity = projectConfig.verbosity
+    logScope(1, "Merging Configurations", configLog => {
      for (const key in projectConfig) {
       const value = projectConfig[key]
       if (typeof value !== "string")
@@ -378,9 +381,9 @@ function ƒ(_) {
       _[key] = value
       _.metadata.set("/" + key, true)
      }
-    }
-    configLog("Done.")
-   })
+     configLog("Done.")
+    })
+   }
    logScope(1, "Archiving Repository", archiveLog => {
     let lastLogFlush = Date.now()
     const
@@ -568,6 +571,8 @@ function ƒ(_) {
    }
 
    function lookup(host) {
+    if (typeof host !== "string")
+     throw new TypeError(`part lookup requires a valid string host (got ${typeof host})`)
     return partsByHost[host] ??= host.split(".").reduceRight((part, subdomain, index, domains) => {
      if (!part[subdomain])
       throw new ReferenceError(`There is no part called '${subdomain}' in ${[...domains].slice(index + 1).reverse().join("/") || `the ecosystem root`} (trying to resolve ${domains.join(".")}).`)
@@ -871,11 +876,11 @@ function ƒ(_) {
     })
   })
   buildLog(`
- ╭┈┈┈┈┈┈┈┈┈┈┈ BOOT SUCCEEDED ┈┈┈┈┈┈┈┈┈┈┈╮
- ┊ Booted Successfully.                 ┊
- ┊                                      ┊
- ┊ End of synchronous script execution. ┊
- ╰┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈╯`
+╭┈┈┈┈┈┈┈┈┈┈┈ BOOT SUCCEEDED ┈┈┈┈┈┈┈┈┈┈┈╮
+┊ Booted Successfully.                 ┊
+┊                                      ┊
+┊ End of synchronous script execution. ┊
+╰┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈╯`
   )
  })
 }
@@ -887,11 +892,14 @@ function ƒ(_) {
  verbosity: "1",
  includeEra: "full",
  defaultHost: "desktop.parts",
+ publicHosts: "kireji.app issue-tracker.kireji.app desktop.parts about.desktop.parts terminal.desktop.parts abstract.parts core.parts",
  includeColor: "full",
  haltHydration: "disabled",
  hangHydration: "0",
  includeDesktop: "full",
  includeWarning: "enabled",
+ indexTestDepth: "0",
+ modelTestDepth: "0",
  resetLocalState: "enabled",
  includeKirejiApp: "full",
  includeMenuItems: "full",

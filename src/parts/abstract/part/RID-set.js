@@ -1,7 +1,7 @@
 if (DELTA)
- NEW_RID = (NEW_RID + thisPart.rid) % thisPart.cardinality
+ RID_IN = (RID_IN + thisPart.rid) % thisPart.cardinality
 
-thisPart.distributeRID(NEW_RID, SKIP_RUNTIME_STATE_DISTRIBUTION)
+thisPart.distributeRID(RID_IN, SKIP_RUNTIME_STATE_DISTRIBUTION)
 thisPart[".."]?.collectRID([thisPart])
 
 if (environment === "client") {

@@ -3,8 +3,13 @@ declare interface IWalkable<TOwner>
 
  // Components.
  readonly getData(): IWalkableData
- /** Casts a ray from the current walkable position along the force vector direction for the given delta time and returns a summary of the results. @param FORCE_VECTOR the force vector represent the position the uninterrupted ray will arrive at in one second. @param DELTA_TIME the duration of the time cast in seconds. @param ENABLE_SLIDING whether or not to enable the ray to "wrap" along the walkable boundary instead of stopping cold. */
- readonly castRay(FORCE_VECTOR: Vector3, DELTA_TIME: number, ENABLE_SLIDING: boolean): IWalkableRayCastResult
+ /** Casts a ray from the current walkable position along the force vector direction for the given delta time and returns a summary of the results.
+  * @param FORCE_VECTOR the force vector represent the position the uninterrupted ray will arrive at in one second.
+  * @param DELTA_TIME the duration of the time cast in seconds.
+  * @param ENABLE_SLIDING if true, the ray will "wrap" along a boundary instead of stopping cold.
+  * @param GRAVITY if defined, the ray will not be snapped to the Y-position of the walkable surface but will accelerate downward toward it at the given rate (in Y units per second).
+  * @param MAX_CLIMB if defined, ray casts which land on a triangle whose Y-position is higher than the start position will be considered boundary walls unless they are less than this number. */
+ readonly castRay(FORCE_VECTOR: Vector3, DELTA_TIME: number, ENABLE_SLIDING: boolean, GRAVITY: number, MAX_CLIMB: number): IWalkableRayCastResult
  /** Checks if a point (x, y, z) rounds to a valid pixel within the specified tri's memoized row data. */
  readonly triContainsPoint(TRI_INDEX: IWalkableTriIndex, POINT: Vector3): boolean
  /** Returns whether or not the given point is in a tri. @returns the index of the tri that contains the point. -1 otherwise. */

@@ -1,6 +1,5 @@
 {
  "name": "KirejiIssueCommandPalette",
- "extends": "match",
  "actions": {
   "point": [
    "POINTER_EVENT",

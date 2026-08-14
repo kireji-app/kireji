@@ -1,0 +1,1 @@
+There is a major issue where calling to upgrade the ecosystem crashes the server. This is likely caused by an issue with parts and references being inadvertently transferred from an older ecosystem version to the latest one.

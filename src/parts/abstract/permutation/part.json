@@ -9,7 +9,7 @@
   ],
   "RID-distribute-instance": [
    "SUBJECT_INDEX",
-   "NEW_RID"
+   "RID_IN"
   ],
   "RID-collect-instance": [
    "INSTANCE"
@@ -41,6 +41,10 @@
   ],
   "model-instance-to": [
    "INSTANCE"
+  ],
+  "RID-model-from-instance": [
+   "SUBJECT_INDEX",
+   "RID_IN"
   ]
  }
 }
