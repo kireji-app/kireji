@@ -1,1 +1,0 @@
-return thisErrorApp.getErrorCSS(thisErrorApp["message.html"])

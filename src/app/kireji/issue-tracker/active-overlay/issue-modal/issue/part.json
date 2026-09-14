@@ -1,6 +1,6 @@
 {
  "abstract": true,
- "extends": "scroller",
+ "prototype": "scroller.~",
  "actions": {
   "close": [
    "POINTER_EVENT",

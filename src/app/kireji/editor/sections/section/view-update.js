@@ -1,4 +1,4 @@
-const detailsElement = Q(`#info-${thisPart.key}`)
+const detailsElement = Q(`#info-${thisPart.subdomain}`)
 
 if (detailsElement) {
  if (thisPart.model)

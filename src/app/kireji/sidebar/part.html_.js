@@ -1,1 +1,0 @@
-return (KirejiSidebar.open.rid === 0n ? "" : `<side-bar>${KirejiSidebar["view.html"]}</side-bar>`) + KirejiSidebar.width["part.html"]

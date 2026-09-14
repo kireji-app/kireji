@@ -30,7 +30,7 @@ if (typeof VECTOR_NUMBER_OR_OPERATION === "number") {
 
 // Binary operation on two vectors.
 if (VECTOR_OR_NUMBER.data.length !== VECTOR_NUMBER_OR_OPERATION.data.length)
- throw error(`the two vectors do not have the same dimension`)
+ throw __error(`the two vectors do not have the same dimension`)
 const resultVector = Vector.copy(VECTOR_OR_NUMBER)
 resultVector.data.forEach((value, index) => resultVector.data[index] = VECTOR_OPERATION(value, VECTOR_NUMBER_OR_OPERATION.data[index]))
 return resultVector

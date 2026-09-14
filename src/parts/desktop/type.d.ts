@@ -4,6 +4,7 @@ declare interface IDesktop
  // Subparts.
  readonly about: IAboutApp
  readonly icons?: IDesktopIcons
+ readonly terminal: ITerminalApp
 }
 
 declare const Desktop: IDesktop

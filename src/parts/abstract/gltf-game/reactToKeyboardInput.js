@@ -11,7 +11,7 @@ const forceVector = (() => {
  const acceleration = 850
  const maxTurnSpeed = 250
 
- // For non-accellerating arrow key turning.
+ // For non-accelerating arrow key turning.
  // if (HotKeys.pressed.has("ArrowRight")) facingVector.y += sensitivity
  // if (HotKeys.pressed.has("ArrowLeft")) facingVector.y -= sensitivity
 
@@ -34,7 +34,7 @@ const forceVector = (() => {
 
  facingVector.y += thisGLTFGame.currentTurnSpeed * Client.deltaTime / 1000
 
- thisGLTFGame.camera.setModel(facingVector)
+ thisGLTFGame.camera.model = facingVector
 
  const yaw = -facingVector.y * Math.PI / 180
 
@@ -81,7 +81,4 @@ thisGLTFGame.levels.arm.triIndex = triIndex
 const triData = thisGLTFGame.levels.arm.triTable[triIndex]
 const row = triData.rows[Math.floor(point.z) - triData.zRange.min]
 const newRID = triData.offset + row.offset + BigInt(Math.floor(point.x) - row.xyRange.min.x)
-if (newRID !== thisGLTFGame.levels.arm.rid)
- thisGLTFGame.levels.arm.setRID(newRID, false, true)
-/* else
- thisGLTFGame.levels.arm.updateView() */
+thisGLTFGame.levels.arm.ensureRID(newRID, true)

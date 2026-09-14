@@ -1,5 +1,5 @@
 if (!thisFacet.supported)
- throw error("can't set address bar in this environment")
+ throw __error("can't set address bar in this environment")
 
 if (AddressBar.timer)
  clearTimeout(AddressBar.timer)

@@ -1,4 +1,4 @@
 {
  "name": "KirejiIssuesActiveOverlay",
- "extends": "match"
+ "prototype": "match.~"
 }

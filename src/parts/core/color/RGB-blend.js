@@ -1,10 +1,10 @@
 if (!(Array.isArray(COLOR_A) || COLOR_A.length !== 3 || COLOR_A.some(component => typeof component !== "number")))
- throw error("COLOR_A must be an array of three numbers")
+ throw __error("COLOR_A must be an array of three numbers")
 
 if (typeof COLOR_B === "number")
  COLOR_B = [COLOR_B, COLOR_B, COLOR_B]
 else if (!(Array.isArray(COLOR_B) || COLOR_B.length !== 3 || COLOR_B.some(component => typeof component !== "number")))
- throw error("COLOR_B must be a number or an array of three numbers")
+ throw __error("COLOR_B must be a number or an array of three numbers")
 
 return COLOR_A.map((n, i) => {
 
@@ -23,6 +23,6 @@ return COLOR_A.map((n, i) => {
    return k - (((k - n) * (k - m)) / k)
 
   default:
-   throw error(`unsupported blend mode "${MODE}"`)
+   throw __error(`unsupported blend mode "${MODE}"`)
  }
 })

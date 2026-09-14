@@ -1,6 +1,6 @@
 Pointer.handle({
  click() {
-  Era.setRID(1n, true)
+  Era.toggleRID()
  },
  POINTER_EVENT,
  TARGET_ELEMENT,

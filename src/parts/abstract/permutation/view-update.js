@@ -1,4 +1,4 @@
-if (thisPermutation.instances.length !== thisPermutation.viewedInstances.length || thisPermutation.viewedPermutationRID !== thisPermutation.permutationRID) {
+if (thisPermutation.instances.length !== thisPermutation.viewedInstances.length || thisPermutation.viewedPermutationRID !== thisPermutation.cachedPermutationRID) {
  const existingInstanceCount = thisPermutation.viewedInstances.length
  const targetInstanceCount = thisPermutation.instances.length
  const maxLength = Math.max(existingInstanceCount, targetInstanceCount)
@@ -25,6 +25,6 @@ if (thisPermutation.instances.length !== thisPermutation.viewedInstances.length 
   thisPermutation.addInstanceView(thisPermutation.instances[i], i)
  }
 
- thisPermutation.viewedPermutationRID = thisPermutation.permutationRID
+ thisPermutation.viewedPermutationRID = thisPermutation.cachedPermutationRID
  thisPermutation.viewedInstances = [...thisPermutation.instances]
 }

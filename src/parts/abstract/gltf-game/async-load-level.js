@@ -159,7 +159,7 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
    depthStencil: {
     depthWriteEnabled: true,
     depthCompare: 'less',
-    format: 'depth24plus-stencil8'
+    format: 'depth32float'
    },
   })
 

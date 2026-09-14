@@ -1,11 +1,9 @@
 {
  "compilerOptions": {
   "target": "esnext",
-  "module": "commonjs",
-  // "checkJs": true,
-  // "moduleDetection": "force"
+  "module": "commonjs"
  },
  "exclude": [
-  // "build.js"
+  "lib/scope.js"
  ]
 }

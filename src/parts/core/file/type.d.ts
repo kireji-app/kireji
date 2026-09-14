@@ -17,8 +17,8 @@ declare interface IFileUtils
  // Properties.
  /** A pre-built table used by the CRC32 checksum algorithm. */
  readonly crcTable: Uint32Array
- /** A unicode-safe replacement for `btoa` that turns text strings into UTF-8 base64. */
- readonly utf8ToBase64: typeof SourceMappedFile.utf8ToBase64
+ /** A unicode-safe replacement for `btoa` that allows inlining UTF-8 javascript files in source map datauris. */
+ static utf8ToBase64(BODY: string): string
 }
 
 /** A collection of utilities for creating and parsing files. */

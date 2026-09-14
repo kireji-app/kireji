@@ -5,7 +5,7 @@ Pointer.handle({
    url: location.href
   }).catch(shareError => {
    if (shareError.name !== "AbortError")
-    throw error("native share failed", shareError)
+    throw __error("native share failed", shareError)
   })
  },
  POINTER_EVENT,

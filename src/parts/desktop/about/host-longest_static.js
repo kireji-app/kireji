@@ -1,0 +1,1 @@
+return config.publicHosts.reduce((a, b) => a.length >= b.length ? a : b)

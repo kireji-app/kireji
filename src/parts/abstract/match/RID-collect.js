@@ -4,16 +4,16 @@ let newArm = null
 let disabledArm = null
 
 if (!ARMS || !ARMS.length)
- throw error("no arms provided")
+ throw __error("no arms provided")
 
 for (const changedArm of ARMS) {
 
  if (changedArm.enabled) {
   if (newArm && newArm !== changedArm)
-   throw error("multiple arms competing to be enabled")
+   throw __error("multiple arms competing to be enabled")
 
   if (changedArm.deltaRID === 0n)
-   throw error("enabled arm didn't change")
+   throw __error("enabled arm didn't change")
 
   newArm = changedArm
   continue
@@ -21,13 +21,13 @@ for (const changedArm of ARMS) {
 
  if (changedArm.deltaRID !== 0n) {
   if (changedArm !== oldArm)
-   throw error("arm assignment out of sync with arm state")
+   throw __error("arm assignment out of sync with arm state")
   disabledArm = changedArm
  }
 }
 
 if (!newArm)
- throw error("arm to enable could not be found")
+ throw __error("arm to enable could not be found")
 
 if (oldArm && newArm !== oldArm && !disabledArm)
  oldArm.distributeRID(-1n, SKIP_RUNTIME_STATE_DISTRIBUTION)

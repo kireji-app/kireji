@@ -1,6 +1,6 @@
 {
  "name": "AboutApp",
- "extends": "app",
+ "prototype": "app.~",
  "actions": {
   "pie-draw": [
    "WIDTH",

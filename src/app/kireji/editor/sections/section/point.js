@@ -1,6 +1,6 @@
 Pointer.handle({
  click() {
-  thisKirejiEditorSection.toggle()
+  thisKirejiEditorSection.toggleRID()
  },
  POINTER_EVENT,
  TARGET_ELEMENT

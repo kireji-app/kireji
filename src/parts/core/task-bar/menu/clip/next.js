@@ -1,1 +1,1 @@
-Menu.setRID(Menu.offsets.get(Menu[thisMenuClip.nextKey]))
+Menu.arm = Menu[thisMenuClip.nextSubdomain]

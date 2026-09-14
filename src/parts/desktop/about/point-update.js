@@ -4,7 +4,7 @@ Pointer.handle({
   const button = Q("#update-button")
 
   if (AboutApp.newVersion) {
-   location.href = `${location.origin}/${AboutApp.newVersion}/${RID.toHash(_.rid)}/?from=${_.version}`
+   location.href = `${location.origin}/${AboutApp.newVersion}/${RID.toHash(_.rid)}/?from=${_.majorVersion}`
    return
   }
 
@@ -30,7 +30,7 @@ Pointer.handle({
     } else showTemporaryMessage("Already up to date")
    })
    .catch(fetchError => {
-    logError(fetchError)
+    error(fetchError)
     showTemporaryMessage("An Error Occurred")
    })
  },

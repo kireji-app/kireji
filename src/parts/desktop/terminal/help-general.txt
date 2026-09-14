@@ -1,0 +1,29 @@
+The terminal has a few shorthand commands:
+
+-  ?       ->  Shows this document
+
+-  cd      ->  Changes which domain you are working in. Type `cd?` to learn more.
+
+-  ls      ->  Shows the list of subcomponents of the current domain. Type `ls?` to learn more.
+
+-  backup  ->  Explains how terminal commands impact ecosystem behavior and how to save your work
+
+The terminal parses all other comamnds as JavaScript blocks.
+
+1. `this` keyword
+
+When running JavaScript, the keyword `this` refers to the part at the domain you are working in. For example, if you are working in "www.example.com.", you are running commands directly on the part object corresponding to that domain. You can access the ecosystem root part from anywhere using `_` and all subdomains are accessible from there. For example, "www.example.com." can be accessed from within any domain using `_.com.example.www`.
+
+2. Terminal Logging
+
+Use `debug(someValue1, someValue2, ...)` to print one or more value(s) to the terminal. For example, running `debug("my message")` outputs the string "my message" to the terminal.
+
+Similarly, use `warn(someValue1, someValue2, ...)` to output the value(s) as an orange warning message and use `error(someValue1, someValue2, ...)` to print value(s) to the screen as red error messages.
+
+All terminal logs are also logged at the same time to your browser's native console, which can be seen by opening developer tools (where available).
+
+3. Kireji Components and Actions
+
+You can learn more about the syntax used throughout the ecosystem its parts and components by exploring the source code of the project in the Kireji Editor (which you can access via its icon on the ecosystem's desktop). This IDE-style editor lets you examine all of the components that make up the ecosystem via a user-friendly graphical interface.
+
+You can also find the source code on GitHub.

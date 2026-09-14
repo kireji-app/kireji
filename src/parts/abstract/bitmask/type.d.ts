@@ -3,13 +3,13 @@ declare interface IBitmask<TOwner, TSubject>
 
  // Components.
  /** An optional action that takes in a single subject and returns an array of zero or more child subjects that should parented to it in the node forest. @remarks Must be combined with the `rootSubjects` component. */
- readonly getChildSubjects(BITMASK_NODE: IBitmaskNode<TSubject>): IPartAny[]
- /** The array of subjects which act as the root nodes when generating the forest. @remarks If `getChildSubjects` is not defined, the mask will be a flat array of root nodes. */
+ readonly nodeToChildSubjects(BITMASK_NODE: IBitmaskNode<TSubject>): IPartAny[]
+ /** The array of subjects which act as the root nodes when generating the forest. @remarks If `nodeToChildSubjects` is not defined, the mask will be a flat array of root nodes. */
  readonly "rootSubjects": TSubject
  /** Takes in a node and returns a JSON-friendly model that can be used to identify the node or null if the node is not part of the bitmask. */
- readonly getModelFromNode(BITMASK_NODE: IBitmaskNode<TSubject>): any
+ readonly nodeToModel(BITMASK_NODE: IBitmaskNode<TSubject>): any
  /** Takes in a JSON-friendly model and returns the corresponding node or null if a corresponding node does not exists. */
- readonly getNodeFromModel(MODEL: any): IBitmaskNode<TSubject> | null
+ readonly nodeFromModel(MODEL: any): IBitmaskNode<TSubject> | null
 
  // Properties.
  readonly manifest: IBitmaskManifest
@@ -41,7 +41,7 @@ declare interface IBitmaskNode<TSubject>
 declare interface IBitmaskManifest
  extends IPartManifest {
 
- /** If true, the bitmask will not establish bits for leaf nodes. @remarks If the `getChildSubjects` component is not defined, this will create a bitmask with no maskable nodes and a warning will be issued at build time. */
+ /** If true, the bitmask will not establish bits for leaf nodes. @remarks If the `nodeToChildSubjects` component is not defined, this will create a bitmask with no maskable nodes and a warning will be issued at build time. */
  readonly ignoreLeaves?: boolean
 }
 

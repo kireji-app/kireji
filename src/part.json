@@ -1,7 +1,7 @@
 {
- "extends": "mix",
+ "prototype": "mix.~",
  "actions": {
-  "route-set": [
+  "route_set": [
    "REQUEST_URL"
   ],
   "point": [

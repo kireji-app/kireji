@@ -1,0 +1,1 @@
+return thisErrorApp.generateErrorCSS(thisErrorApp["message.html"])

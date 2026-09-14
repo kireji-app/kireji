@@ -1,4 +1,4 @@
 {
  "name": "Tray",
- "extends": "mix"
+ "prototype": "mix.~"
 }

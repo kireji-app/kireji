@@ -1,13 +1,13 @@
 {
  "abstract": true,
  "actions": {
-  "subjects-get-child": [
+  "childSubjects-node-to": [
    "BITMASK_NODE"
   ],
-  "model-get-node-from": [
+  "model-node-from": [
    "MODEL"
   ],
-  "node-get-model-from": [
+  "model-node-to": [
    "BITMASK_NODE"
   ]
  }

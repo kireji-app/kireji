@@ -1,6 +1,6 @@
 Pointer.handle({
  click() {
-  thisBoolean.toggle()
+  thisBoolean.toggleRID()
  },
  POINTER_EVENT,
  TARGET_ELEMENT

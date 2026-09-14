@@ -4,7 +4,7 @@ const instanceBitDepths = [0n, 0n]
 const permutationSizes = [1n]
 const payloadCardinality = 2000n ** 4n
 const payloadSizes = [1n]
-const superset = thisPermutation.getSuperset()
+const superset = thisPermutation.importSuperset()
 const supersetSize = BigInt(superset.length)
 const maxInstanceCount = supersetSize
 
@@ -47,7 +47,7 @@ define(thisPermutation, {
 
  cardinality: { value: cardinality },
 
- permutationRID: { value: null, writable: true },
+ cachedPermutationRID: { value: null, writable: true },
  viewedPermutationRID: { value: null, writable: true },
 
  payloadRID: { value: null, writable: true },

@@ -1,2 +1,2 @@
-thisPermutation.viewedPermutationRID = thisPermutation.permutationRID
+thisPermutation.viewedPermutationRID = thisPermutation.cachedPermutationRID
 thisPermutation.viewedInstances = [...thisPermutation.instances]

@@ -1,6 +1,6 @@
 define(thisPart, {
  dirty: { value: false, writable: true },
- rid: { value: -1n, writable: true },
+ _rid: { value: -1n, writable: true },
  deltaRID: { value: 0n, writable: true },
  enabled: { value: false, writable: true },
  disabled: { value: true, writable: true },

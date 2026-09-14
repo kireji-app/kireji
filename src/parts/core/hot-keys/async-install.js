@@ -1,7 +1,7 @@
 await Agent.promise
 
 define(HotKeys, {
- table: { value: JSON.parse(HotKeys["table.json"]) },
+ table: { value: HotKeys["table.json"] },
  pressed: { value: new Set(), writable: true },
  contextPrefix: { value: Agent.isMac ? 'Meta' : 'Control' }
 })
@@ -65,9 +65,9 @@ globalThis.addEventListener("keydown", keyboardEvent => {
 
   HotKeys.pressed.add(keyboardEvent.code)
 
-  const doCombo = () => {
+  const executeKeyboardAction = () => {
    const combo = HotKeys.combo
-   const actionName = JSON.parse(_.openTask["hot-keys.json"] ?? "{}")[combo] ?? HotKeys.table[combo]
+   const actionName = (_.openTask["hot-keys.json"] ?? {})[combo] ?? HotKeys["table.json"][combo]
    const action = actionName && (_.openTask[actionName] ?? HotKeys[actionName])
 
    if (actionName) {
@@ -79,8 +79,8 @@ globalThis.addEventListener("keydown", keyboardEvent => {
   }
 
   // Prevent a bug when the user presses keys too early.
-  if (Client.hydrated) doCombo()
-  else Client.promise.then(doCombo)
+  if (Client.hydrated) executeKeyboardAction()
+  else Client.promise.then(executeKeyboardAction)
 
  }
 })

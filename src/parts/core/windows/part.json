@@ -1,6 +1,6 @@
 {
  "name": "Windows",
- "extends": "permutation",
+ "prototype": "permutation.~",
  "actions": {
   "point": [
    "POINTER_EVENT",

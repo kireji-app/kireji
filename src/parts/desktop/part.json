@@ -1,4 +1,4 @@
 {
  "name": "Desktop",
- "extends": "app"
+ "prototype": "app.~"
 }

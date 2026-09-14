@@ -7,5 +7,5 @@ if (SENDER.disabled) {
  Q("#info-state").removeAttribute("disabled")
  Q("#live-rid").textContent = SENDER.rid
  Q("#live-hash").innerHTML = RID.toHash(SENDER.rid) || "&nbsp;"
- Q("#live-model").textContent = serialize(SENDER.model)
+ Q("#live-model").textContent = JSON.stringify(SENDER.model, null, 1)
 }

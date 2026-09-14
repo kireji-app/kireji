@@ -62,7 +62,7 @@ if (speed !== 0) {
 
   // Emergency exit the loop.
   if (_.now - start >= 2000) {
-   warn(error("ray cast calculation exceeded maximum processing time"), { processingTime: _.now - start, iteration, DELTA_TIME, FORCE_VECTOR, speed, safeIterationResult, timeOfNextIntersection, timeBetweenIntersections })
+   warn(__error("ray cast calculation exceeded maximum processing time"), { processingTime: _.now - start, iteration, DELTA_TIME, FORCE_VECTOR, speed, safeIterationResult, timeOfNextIntersection, timeBetweenIntersections })
    break castRay
   }
 

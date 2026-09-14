@@ -7,7 +7,7 @@ const factors = [...thisMix]
 for (let i = factors.length - 1; i >= 0; i--) {
  const factor = factors[i]
  const placeValue = thisMix.placeValues.get(factor)
- model[factor.key] = factor.modelFromRID(RID_IN / placeValue)
+ model[factor.subdomain] = factor.modelFromRID(RID_IN / placeValue)
  RID_IN %= placeValue
 }
 

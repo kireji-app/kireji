@@ -3,11 +3,11 @@ declare interface IPermutation<TOwner, TInstance, TModel, TSubject>
 
  // Components.
  /** Returns the specific permutation ID of the given array of instances without changing the state of the part. */
- readonly getPermutationRID(INSTANCES: TInstance[]): bigint
+ readonly permutationToRID(INSTANCES: TInstance[]): bigint
  /** Returns the specific payload ID of the given array of instances without changing the state of the part. */
- readonly getPayloadRID(INSTANCES: TInstance[]): bigint
+ readonly payloadToRID(INSTANCES: TInstance[]): bigint
  /** Returns the place value (unit multiplier) of the given index for the given instance count. */
- readonly getPermutationFactor(INSTANCE_COUNT: bigint, CURRENT_INSTANCE_INDEX: bigint): bigint
+ readonly findPermutationFactor(INSTANCE_COUNT: bigint, CURRENT_INSTANCE_INDEX: bigint): bigint
  /** Sets the part's RID based on the current distributed instance data by adding and multiplying cached properties, recomputing them if RECOMPUTE_INSTANCES is true. */
  readonly recomputeRID(RECOMPUTE_INSTANCES: boolean = false): bigint
  /** Takes the instance-specific recovered subject index and payload RID and returns an instance. */
@@ -17,7 +17,7 @@ declare interface IPermutation<TOwner, TInstance, TModel, TSubject>
  /** Takes the given instance and returns its corresponding subject which can then be indexed and ranked to determine the permutation RID. */
  readonly instanceToSubject(INSTANCE: TInstance): bigint | number
  /** Returns the full array of subjects from which the permutation will be made. It will then be cached as `permutation.superset`. */
- readonly getSuperset(): TSubject[]
+ readonly importSuperset(): TSubject[]
  /** Transforms a given instance into its model. */
  readonly instanceToModel(INSTANCE: TInstance): TModel
  /** Transform a state model into an instance. This is used in order to consistently compute the RID of a given data model. */
@@ -29,12 +29,13 @@ declare interface IPermutation<TOwner, TInstance, TModel, TSubject>
  readonly permutationSizes: bigint[]
  readonly payloadCardinality: bigint
  readonly payloadSizes: bigint[]
+ /** The constant array of subjects from which the permutation is taken. A cache of the results of calling `thisPermutation.importSuperset()`. */
  readonly superset: TSubject[]
  readonly supersetSize: bigint
  /** The maximum number of instances that can exist at one time. */
  readonly maxInstanceCount: bigint
  /** A subindex representing which permutation of k instances is assigned. */
- readonly permutationRID: bigint
+ readonly cachedPermutationRID: bigint
  /** The most recent permutation RID, used to quickly determine if the instance arrangement has changed since the last view population. @remarks Client-only */
  readonly viewedPermutationRID?: bigint
  /** A subindex representing the combined per-instance payload data for the k instances. */

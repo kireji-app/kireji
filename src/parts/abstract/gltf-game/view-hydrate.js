@@ -1,4 +1,4 @@
-base()
+__base()
 
 const onscreenCanvas = Q("#onscreen-canvas")
 const offscreenCanvas = new OffscreenCanvas(64, 64)

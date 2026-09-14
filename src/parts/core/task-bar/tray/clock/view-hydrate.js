@@ -1,4 +1,4 @@
-base()
+__base()
 
 const oneMinute = 60000
 

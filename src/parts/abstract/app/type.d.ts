@@ -7,7 +7,7 @@ declare interface IApp<TOwner, TFactor>
  readonly "classes": string[]
  /** An object corresponding to any custom headers that the app would like to include in the final response for its index pages. */
  readonly "customHeaders": Record<string, string>
- /** A JSON-serialized map of hot-key combos that the app should listen to and the actions each combo should call. */
+ /** A JSON-serialized map of hotkey combos that the app should listen to and the actions each combo should call. */
  readonly "hot-keys.json"
  /** The app's accent/hover color when dark mode is enabled. */
  readonly "darkAccentTheme": string

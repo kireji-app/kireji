@@ -74,6 +74,15 @@
   "subtract": [
    "VECTOR_OR_NUMBER_A",
    "VECTOR_OR_NUMBER_B"
+  ],
+  "2": [
+   "...ARGS"
+  ],
+  "3": [
+   "...ARGS"
+  ],
+  "4": [
+   "...ARGS"
   ]
  }
 }

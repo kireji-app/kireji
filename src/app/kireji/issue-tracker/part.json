@@ -1,6 +1,6 @@
 {
  "name": "KirejiIssueTracker",
- "extends": "app",
+ "prototype": "app.~",
  "actions": {
   "pathname-translate-canonical": [
    "PATHNAME",

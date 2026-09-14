@@ -4,26 +4,26 @@ if (MODEL === null)
 const isString = typeof MODEL === "string"
 
 if (!isString && typeof MODEL !== "object")
- throw error(`unsuported model type "${typeof MODEL}"`)
+ throw __error(`unsuported model type "${typeof MODEL}"`)
 
-const keys = isString ? [MODEL] : Object.keys(MODEL)
+const subdomains = isString ? [MODEL] : Object.keys(MODEL)
 
-if (!keys.length)
+if (!subdomains.length)
  return 0n
 
-if (keys.length !== 1)
- throw error(`multiple key assignments not supported\n\t"${keys.join('"\n\t"')}"`)
+if (subdomains.length !== 1)
+ throw __error(`multiple subdomain assignments not supported\n\t"${subdomains.join('"\n\t"')}"`)
 
-const key = keys[0]
-const arm = thisMatch[key]
+const subdomain = subdomains[0]
+const arm = thisMatch[subdomain]
 
 
 if (!thisMatch.subparts.includes(arm))
- throw error(`no subpart called "${key}"\n\tAvailable subparts:\n\t"${thisMatch.subparts.map(subpart => subpart.key).join('"\n\t"')}"`)
+ throw __error(`no subpart called "${subdomain}"\n\tAvailable subparts:\n\t"${thisMatch.subparts.map(subpart => subpart.subdomain).join('"\n\t"')}"`)
 
-const resultRID = thisMatch.offsets.get(arm) + (isString ? 0n : arm.modelToRID(MODEL[key]))
+const resultRID = thisMatch.offsets.get(arm) + (isString ? 0n : arm.modelToRID(MODEL[subdomain]))
 
 if (resultRID >= thisPart.cardinality || resultRID < 0n)
- throw error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
+ throw __error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
 
 return resultRID

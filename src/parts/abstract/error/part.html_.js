@@ -1,1 +1,0 @@
-return thisErrorApp.getErrorHTML(thisErrorApp.status, thisErrorApp["message.html"])

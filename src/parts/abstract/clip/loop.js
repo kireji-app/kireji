@@ -6,7 +6,7 @@ if (thisClip.playing) {
   thisClip.elapsedFrames = newElapsedFrames
   const nextFrame = thisClip.playbackStartFrame + BigInt(thisClip.elapsedFrames)
   if (nextFrame < thisClip.cardinality)
-   thisClip.setRID(nextFrame)
+   thisClip.rid = nextFrame
   else thisClip.handleEndPlayback()
  }
 }

@@ -1,1 +1,0 @@
-return KirejiSidebar[KirejiToolBar.arm.key]

@@ -9,6 +9,8 @@ while (actionOwner) {
  actionOwner = actionOwner.prototype
 }
 
+// TODO: transition over to using component.base
+
 for (const owner of actionOwners) {
 
  if (LOG_BEFORE_EACH)

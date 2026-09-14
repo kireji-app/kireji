@@ -1,3 +1,3 @@
 Color.attach("update", AboutApp, "colorUpdate")
 Era.attach("update", AboutApp, "eraUpdate")
-base()
+__base()

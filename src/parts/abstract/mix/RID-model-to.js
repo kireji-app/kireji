@@ -2,30 +2,30 @@ if (MODEL === null)
  return -1n
 
 if (typeof MODEL !== "object")
- throw error(`unsupport model type "${typeof MODEL}"`)
+ throw __error(`unsupport model type "${typeof MODEL}"`)
 
-const keys = Object.keys(MODEL)
+const subdomains = Object.keys(MODEL)
 
-if (!keys.length)
+if (!subdomains.length)
  return 0n
 
 let resultRID = 0n
 
-for (const key of keys) {
- const factor = thisMix[key]
+for (const subdomain of subdomains) {
+ const factor = thisMix[subdomain]
 
  if (!factor) {
-  warn(error(`can't find factor ${key}`))
+  warn(__error(`can't find factor ${subdomain}`))
   continue
  }
  try {
-  resultRID += factor.modelToRID(MODEL[key]) * thisMix.placeValues.get(factor)
+  resultRID += factor.modelToRID(MODEL[subdomain]) * thisMix.placeValues.get(factor)
  } catch (e) {
   warn(e)
  }
 }
 
 if (resultRID >= thisPart.cardinality || resultRID < 0n)
- throw error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
+ throw __error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
 
 return resultRID

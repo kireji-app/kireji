@@ -29,7 +29,7 @@ if (instanceCount) {
  for (let currentInstanceIndex = 0n; currentInstanceIndex < instanceCount; currentInstanceIndex++) {
 
   // Use mix-based logic to extract the current instances's availability-based subject index.
-  const permutationFactorOfCurrentInstanceIndex = thisPermutation.getPermutationFactor(instanceCount, currentInstanceIndex)
+  const permutationFactorOfCurrentInstanceIndex = thisPermutation.findPermutationFactor(instanceCount, currentInstanceIndex)
   const lehmerCode = permutationRID / permutationFactorOfCurrentInstanceIndex
   permutationRID %= permutationFactorOfCurrentInstanceIndex
 

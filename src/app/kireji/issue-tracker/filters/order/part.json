@@ -1,4 +1,4 @@
 {
  "name": "KirejiIssueFiltersOrder",
- "extends": "mix"
+ "prototype": "mix.~"
 }

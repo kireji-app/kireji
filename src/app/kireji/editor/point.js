@@ -59,7 +59,7 @@ const pointerConfig = {
   if (!this.dragPreviewElement) {
    this.dragPreviewElement = this.activeTabIndexOfDraggedItem === -1 ? (() => {
     const offscreen = document.createElement("div")
-    offscreen.innerHTML = KirejiTabGroup.renderTabHTML(allSubjects[SUBJECT_INDEX], 0n, -1)
+    offscreen.innerHTML = KirejiTabGroup.renderTabHTML(allComponents[COMPONENT_INDEX], 0n, -1)
     return offscreen.querySelector("tab-")
    })() : TARGET_ELEMENT.parentElement.cloneNode(true)
    this.dragPreviewElement.setAttribute("data-drag-preview", "")
@@ -75,25 +75,25 @@ const pointerConfig = {
    draggedItemWasDroppedOntoTabGroup = inRect(pointerEvent, KirejiTabGroup.container.getBoundingClientRect()),
    draggedItemWasDroppedOntoEditor = inRect(pointerEvent, KirejiTabGroup.container.parentElement.getBoundingClientRect()),
    draggedItemIsAlreadyTheActiveTab = this.activeTabIndexOfDraggedItem !== -1,
-   draggedItemFileData = draggedItemIsAlreadyTheActiveTab ? KirejiTabGroup.openTabs[this.activeTabIndexOfDraggedItem] : { subject: allSubjects[SUBJECT_INDEX], payload: TAB_PAYLOAD },
-   existingTabIndexOfFileData = draggedItemIsAlreadyTheActiveTab ? this.activeTabIndexOfDraggedItem : KirejiTabGroup.openTabs.findIndex(tab => tab.subject === draggedItemFileData.subject),
-   tabAlreadyExistsForFileData = existingTabIndexOfFileData !== -1,
+   draggedItemComponentData = draggedItemIsAlreadyTheActiveTab ? KirejiTabGroup.openTabs[this.activeTabIndexOfDraggedItem] : { component: allComponents[COMPONENT_INDEX], payload: TAB_PAYLOAD },
+   existingTabIndexOfComponentData = draggedItemIsAlreadyTheActiveTab ? this.activeTabIndexOfDraggedItem : KirejiTabGroup.openTabs.findIndex(tab => tab.component === draggedItemComponentData.component),
+   tabAlreadyExistsForComponentData = existingTabIndexOfComponentData !== -1,
    numberOfTabsOpen = KirejiTabGroup.openTabs.length,
    handleItemClick = droppedOntoEditor => {
     if (draggedItemIsAlreadyTheActiveTab)
      return
 
-    if (tabAlreadyExistsForFileData) {
+    if (tabAlreadyExistsForComponentData) {
      let recomputeTabGroupRID = false
 
-     if (droppedOntoEditor && existingTabIndexOfFileData === KirejiTabGroup.previewTabIndex) {
+     if (droppedOntoEditor && existingTabIndexOfComponentData === KirejiTabGroup.previewTabIndex) {
       recomputeTabGroupRID = true
       KirejiTabGroup.previewTabIndex = null
      }
 
-     if (existingTabIndexOfFileData !== KirejiTabGroup.activeTabIndex) {
+     if (existingTabIndexOfComponentData !== KirejiTabGroup.activeTabIndex) {
       recomputeTabGroupRID = true
-      KirejiTabGroup.activeTabIndex = existingTabIndexOfFileData
+      KirejiTabGroup.activeTabIndex = existingTabIndexOfComponentData
      }
 
      if (recomputeTabGroupRID)
@@ -124,7 +124,7 @@ const pointerConfig = {
      }
     }
 
-    KirejiTabGroup.openTabs.splice(indexOfNewlyCreatedTab, 0, draggedItemFileData)
+    KirejiTabGroup.openTabs.splice(indexOfNewlyCreatedTab, 0, draggedItemComponentData)
     KirejiTabGroup.activeTabIndex = indexOfNewlyCreatedTab
     KirejiTabGroup.previewTabIndex = newPreviewTabIndex
     KirejiTabGroup.recomputeRID(true)
@@ -132,22 +132,22 @@ const pointerConfig = {
    handleTabGroupDragAndDrop = () => {
     const indexWhereItemWasDropped = Array.prototype.indexOf.call(KirejiTabGroup.container.children, this.dropTargetElement) + (this.dropTargetElement.getAttribute("data-drop-target") === "before" ? 0 : 1)
 
-    if (draggedItemIsAlreadyTheActiveTab || tabAlreadyExistsForFileData) {
+    if (draggedItemIsAlreadyTheActiveTab || tabAlreadyExistsForComponentData) {
 
-     const itemWasDroppedToTheRightOfItself = indexWhereItemWasDropped > existingTabIndexOfFileData
+     const itemWasDroppedToTheRightOfItself = indexWhereItemWasDropped > existingTabIndexOfComponentData
      const adjustedIndexWhereItemWasDropped = indexWhereItemWasDropped - +itemWasDroppedToTheRightOfItself
 
-     if (adjustedIndexWhereItemWasDropped === existingTabIndexOfFileData) {
+     if (adjustedIndexWhereItemWasDropped === existingTabIndexOfComponentData) {
       let recomputeTabGroupRID = false
 
-      if (existingTabIndexOfFileData === KirejiTabGroup.previewTabIndex) {
+      if (existingTabIndexOfComponentData === KirejiTabGroup.previewTabIndex) {
        recomputeTabGroupRID = true
        KirejiTabGroup.previewTabIndex = null
       }
 
-      if (existingTabIndexOfFileData !== KirejiTabGroup.activeTabIndex) {
+      if (existingTabIndexOfComponentData !== KirejiTabGroup.activeTabIndex) {
        recomputeTabGroupRID = true
-       KirejiTabGroup.activeTabIndex = existingTabIndexOfFileData
+       KirejiTabGroup.activeTabIndex = existingTabIndexOfComponentData
       }
 
       if (recomputeTabGroupRID)
@@ -159,13 +159,13 @@ const pointerConfig = {
      const previewTab = KirejiTabGroup.previewTab
 
      // Remove the original tab.
-     KirejiTabGroup.openTabs.splice(existingTabIndexOfFileData, 1)
+     KirejiTabGroup.openTabs.splice(existingTabIndexOfComponentData, 1)
 
      // Add the new tab.
-     KirejiTabGroup.openTabs.splice(adjustedIndexWhereItemWasDropped, 0, draggedItemFileData)
+     KirejiTabGroup.openTabs.splice(adjustedIndexWhereItemWasDropped, 0, draggedItemComponentData)
 
      // Compute the new preview tab index.
-     const adjustedPreviewTabIndex = (KirejiTabGroup.previewTabIndex === existingTabIndexOfFileData || KirejiTabGroup.previewTabIndex === null) ? null : KirejiTabGroup.openTabs.indexOf(previewTab)
+     const adjustedPreviewTabIndex = (KirejiTabGroup.previewTabIndex === existingTabIndexOfComponentData || KirejiTabGroup.previewTabIndex === null) ? null : KirejiTabGroup.openTabs.indexOf(previewTab)
      KirejiTabGroup.activeTabIndex = adjustedIndexWhereItemWasDropped
      KirejiTabGroup.previewTabIndex = adjustedPreviewTabIndex
      KirejiTabGroup.recomputeRID(true)
@@ -179,7 +179,7 @@ const pointerConfig = {
      const previewTab = KirejiTabGroup.previewTab
 
      // Add the new tab.
-     KirejiTabGroup.openTabs.splice(indexWhereItemWasDropped, 0, draggedItemFileData)
+     KirejiTabGroup.openTabs.splice(indexWhereItemWasDropped, 0, draggedItemComponentData)
 
      // Compute the new preview tab index.
      const adjustedPreviewTabIndex = KirejiTabGroup.previewTabIndex === null ? null : KirejiTabGroup.openTabs.indexOf(previewTab)

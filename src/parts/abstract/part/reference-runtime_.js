@@ -1,1 +1,0 @@
-return thisPart[".."].runtimeReference + (thisPart.key.includes("-") || !isNaN(thisPart.key[0]) ? `['${thisPart.key}']` : "." + thisPart.key)

@@ -1,5 +1,5 @@
 {
  "name": "Stats",
- "extends": "item..",
+ "prototype": "item..",
  "debug": true
 }

@@ -7,18 +7,14 @@ const pointerConfig = {
  },
  drag(pointerEvent) {
   if (pointerEvent.clientX < (KirejiSidebarWidth.min / 2 + this.toolBarWidth)) {
-   if (KirejiSidebar.open.rid === 1n) {
-    KirejiSidebar.open.setRID(0n)
-    if (KirejiSidebarWidth.rid !== this.sidebarWidthRIDCache)
-     KirejiSidebarWidth.setRID(this.sidebarWidthRIDCache)
+   if (KirejiSidebar.open.model) {
+    KirejiSidebar.open.clearRID()
+    KirejiSidebarWidth.ensureRID(this.sidebarWidthRIDCache)
    }
   } else {
    const targetWidth = Math.min(Number(KirejiSidebarWidth.cardinality) - 1, Math.max(0, Math.trunc(pointerEvent.clientX) - KirejiSidebarWidth.min - this.toolBarWidth))
-   if (KirejiSidebar.open.rid === 0n)
-    KirejiSidebar.open.setRID(1n)
-   const targetRID = BigInt(targetWidth)
-   if (KirejiSidebarWidth.rid !== targetRID)
-    KirejiSidebarWidth.setRID(targetRID)
+   KirejiSidebar.open.fillRID()
+   KirejiSidebarWidth.ensureRID(BigInt(targetWidth))
   }
  },
  reset() {

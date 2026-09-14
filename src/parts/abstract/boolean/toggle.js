@@ -1,1 +1,0 @@
-thisBoolean.setRID(thisBoolean.model ? 0n : 1n)

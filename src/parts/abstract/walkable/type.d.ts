@@ -2,7 +2,8 @@ declare interface IWalkable<TOwner>
  extends IPart<TOwner, null> {
 
  // Components.
- readonly getData(): IWalkableData
+ /** Imports and parses geometry data from other components. */
+ readonly importData(): IWalkableData
  /** Casts a ray from the current walkable position along the force vector direction for the given delta time and returns a summary of the results.
   * @param FORCE_VECTOR the force vector represent the position the uninterrupted ray will arrive at in one second.
   * @param DELTA_TIME the duration of the time cast in seconds.
@@ -23,7 +24,7 @@ declare interface IWalkable<TOwner>
  /** The current position of the state in the walkable. */
  readonly position: Vector3
  readonly manifest: IWalkableManifest
- /** A cache of the pre-processed geometry data obtained by running the getData action. */
+ /** A cache of the pre-processed geometry data obtained by running the importData action. */
  readonly data: IWalkableData
 }
 
@@ -39,7 +40,7 @@ declare interface IWalkableRayCastResult {
 }
 
 declare interface IWalkableTriData {
- /** The original point array of the tri as taken from `walkable.getData()`. */
+ /** The original point array of the tri as taken from `walkable.importData()`. */
  readonly points: IWalkableTriPoints
  /** The z-axis range of the tri. */
  readonly zRange: {

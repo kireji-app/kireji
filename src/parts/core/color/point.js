@@ -1,6 +1,6 @@
 Pointer.handle({
  click() {
-  Color.setRID(1n, true)
+  Color.toggleRID()
  },
  POINTER_EVENT,
  TARGET_ELEMENT,

@@ -1,6 +1,6 @@
 {
  "name": "Pointer",
- "extends": "facet",
+ "prototype": "facet.~",
  "actions": {
   "handle": [
    "POINTER_CONFIG"

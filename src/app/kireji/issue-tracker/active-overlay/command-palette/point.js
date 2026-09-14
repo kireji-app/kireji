@@ -1,8 +1,6 @@
 Pointer.handle({
  click() {
-  if (KirejiIssuesActiveOverlay.arm !== KirejiIssueCommandPalette)
-   KirejiIssuesActiveOverlay.setModel(KirejiIssueCommandPalette.key)
-
+  KirejiIssuesActiveOverlay.arm = KirejiIssueCommandPalette
   if (!KirejiIssueCommandPalette.hasDropdown)
    KirejiIssueCommandPalette.open()
  },

@@ -1,10 +1,10 @@
 {
  "name": "KirejiApp",
- "extends": "app",
+ "prototype": "app.~",
  "actions": {
   "HTML-render-component": [
    "COMPONENT_OWNER",
-   "COMPONENT_KEY"
+   "COMPONENT_NAME"
   ]
  }
 }

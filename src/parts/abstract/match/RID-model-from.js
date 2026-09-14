@@ -9,8 +9,8 @@ for (let index = 0; index < arms.length; index++) {
  if (nextIndex === arms.length || RID_IN < thisMatch.offsets.get(arms[nextIndex])) {
   const arm = arms[index]
   const armRID = RID_IN - thisMatch.offsets.get(arm)
-  return arm.cardinality === 1n ? arm.key : {
-   [arm.key]: arm.modelFromRID(armRID)
+  return arm.cardinality === 1n ? arm.subdomain : {
+   [arm.subdomain]: arm.modelFromRID(armRID)
   }
  }
 }

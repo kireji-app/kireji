@@ -2,14 +2,11 @@ declare interface IGLTFGameLevel
  extends IWalkable<IGLTFGameLevels> {
 
  // Components.
- readonly getData(): IGLTFGameLevelData
  readonly "level.gltf": string
  readonly "level.bin": string
 
  // Properties.
  readonly gltf: GLTFDocument
- /** A cache of the pre-processed geometry data obtained by running the getData action. */
- readonly data: IGLTFGameLevelData
  // Properties.
  /** The html element that represents a debug map overlay (client only). */
  readonly element: HTMLElement
@@ -26,8 +23,6 @@ declare interface IGLTFGameLevelData
  readonly gltf: GLTFDocument
 }
 
-// ── Primitive value types returned by accessor proxies ────────────────────────
-
 type Mat2 = [[number, number], [number, number]]
 type Mat3 = [[number, number, number], [number, number, number], [number, number, number]]
 type Mat4 = [[number, number, number, number], [number, number, number, number], [number, number, number, number], [number, number, number, number]]
@@ -41,14 +36,10 @@ type AccessorTypedArray =
  | Uint32Array
  | Float32Array
 
-// ── glTF component and element type enumerations ──────────────────────────────
-
 type GLTFComponentType = 5120 | 5121 | 5122 | 5123 | 5124 | 5125 | 5126
 type GLTFElementType = 'SCALAR' | 'VEC2' | 'VEC3' | 'VEC4' | 'MAT2' | 'MAT3' | 'MAT4'
 type GLTFBufferTarget = 34962 | 34963  // ARRAY_BUFFER | ELEMENT_ARRAY_BUFFER
 type GLTFPrimitiveMode = 0 | 1 | 2 | 3 | 4 | 5 | 6  // POINTS through TRIANGLE_FAN
-
-// ── Core glTF objects, augmented with runtime-inlined data ────────────────────
 
 interface GLTFAsset {
  readonly version: string
@@ -178,8 +169,6 @@ interface GLTFScene {
  /** A runtime property that stores the array of node transforms around each mesh in the scene. */
  transformsMap: Map<number, IMatrix4[]>
 }
-
-// ── Root glTF document ────────────────────────────────────────────────────────
 
 interface GLTFDocument {
  readonly asset: GLTFAsset

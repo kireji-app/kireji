@@ -1,1 +1,1 @@
-throw error(`can't find action "${componentKey}"`)
+throw __error(`can't find action`)

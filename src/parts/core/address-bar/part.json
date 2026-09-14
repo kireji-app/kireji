@@ -1,4 +1,4 @@
 {
  "name": "AddressBar",
- "extends": "facet"
+ "prototype": "facet.~"
 }

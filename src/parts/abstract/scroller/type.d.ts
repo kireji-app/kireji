@@ -36,10 +36,10 @@ declare interface IScroller<TOwner>
  readonly thumb: HTMLElement
  /** The element that tracks the scroll height of the scroller, needed for handling resize events. */
  readonly content: HTMLElement
- /** When true, the event cycle doesn't trigger assignment to the container's scroll and instead reads its position in order to set the scroller's RID. */
- readonly skipDOMUpdate: boolean
- /** When true, the event cycle doesn't read in the container's DOM scroll position and instead sets it based on the scroller's RID. */
- readonly skipRIDUpdate: boolean
+ /** When true, the next call to `updateView` will not assign a new scroll position to the container element since this would cause feedback. */
+ readonly isSettingRIDFromScrollPosition: boolean
+ /** When true, the scroller's `onscroll` event listener won't update the scroller's RID to reflect the container's new scroll position since this would cause feedback. */
+ readonly isSettingScrollPositionFromRID: boolean
  /** The outer event listener which can be added and removed and calls the inner event listener `thisScroller.onscroll`. */
  readonly listener(scrollEvent: Event): void
  /** The number of steps that can be distinguished in the stored scroller state. This becomes the scroller's cardinality. */

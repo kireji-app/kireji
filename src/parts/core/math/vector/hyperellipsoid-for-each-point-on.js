@@ -20,9 +20,9 @@ for (let freeAxis = 0; freeAxis < n; freeAxis++) {
    const coord = Math.round(VECTOR_OR_NUMBER.data[i] * Math.sqrt(Math.max(0, remaining)))
    for (const c of coord === 0 ? [0] : [coord, -coord]) {
     point.data[i] = c
-    const key = point.data.join(',')
-    if (seen.has(key)) continue
-    seen.add(key)
+    const pointKey = point.data.join(',')
+    if (seen.has(pointKey)) continue
+    seen.add(pointKey)
     VECTOR_LOOP_CALLBACK(Vector.copy(point), index++)
    }
    return

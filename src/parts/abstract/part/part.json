@@ -2,13 +2,33 @@
  "name": "Base",
  "abstract": true,
  "actions": {
-  "RID-set": [
+  "RID_set": [
    "RID_IN",
-   "DELTA = false",
    "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
   ],
-  "model-set": [
+  "model_set": [
    "MODEL",
+   "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
+  ],
+  "model-reset": [
+   "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
+  ],
+  "RID-ensure": [
+   "RID_IN",
+   "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
+  ],
+  "RID-increment": [
+   "RID_IN = 1n",
+   "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
+  ],
+  "RID-toggle": [
+   "RID_IN = 1n",
+   "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
+  ],
+  "RID-fill": [
+   "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
+  ],
+  "RID-clear": [
    "SKIP_RUNTIME_STATE_DISTRIBUTION = false"
   ],
   "RID-collect": [
@@ -79,12 +99,6 @@
    "ACTION_NAME = 'onclick'",
    "...ARGS"
   ],
-  "manifest-resolve-owner-of": [
-   "PROPERTY_KEY"
-  ],
-  "manifest-resolve-part-from": [
-   "PROPERTY_KEY"
-  ],
   "mathML": [
    "DEPTH = 0",
    "EQUATION_TYPE = \"none\"",
@@ -96,5 +110,18 @@
    "DEPTH",
    "LABELS"
   ]
- }
+ },
+ "reservedKeys": [
+  "dirty",
+  "_rid",
+  "deltaRID",
+  "enabled",
+  "disabled",
+  "cardinality",
+  "previousRID",
+  "wasEnabled",
+  "justEnabled",
+  "justDisabled",
+  "callbacks"
+ ]
 }

@@ -12,15 +12,15 @@ const pass = encoder.beginRenderPass({
   view: Graphics.device.createTexture({
    size: [width, height, 1],
    dimension: '2d',
-   format: 'depth24plus-stencil8',
+   format: 'depth32float',
    usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC
   }).createView(),
   depthClearValue: 1,
   depthLoadOp: 'clear',
   depthStoreOp: 'store',
   stencilClearValue: 0,
-  stencilLoadOp: 'clear',
-  stencilStoreOp: 'store'
+  // stencilLoadOp: 'clear',
+  // stencilStoreOp: 'store'
  }
 })
 pass.setViewport(0, 0, width, height, 0, 1)

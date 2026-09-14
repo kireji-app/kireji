@@ -1,6 +1,6 @@
 KirejiTabGroup.viewedActiveTab = KirejiTabGroup.activeTab
 KirejiTabGroup.viewedPreviewTab = KirejiTabGroup.previewTab
-KirejiTabGroup.viewedPermutationRID = KirejiTabGroup.permutationRID
+KirejiTabGroup.viewedPermutationRID = KirejiTabGroup.cachedPermutationRID
 KirejiTabGroup.viewedPayloadRID = KirejiTabGroup.payloadRID
 KirejiTabGroup.viewedOpenTabs = [...KirejiTabGroup.openTabs]
 KirejiTabGroup.container = Q("#tab-group")

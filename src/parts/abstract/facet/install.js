@@ -1,9 +1,8 @@
-
 logScope(1, thisFacet.title, log => {
  if (thisFacet.supported) {
   if (thisFacet.isAsync) {
    if (environment !== "client")
-    throw error("Async Facets are only supported in the client environment.")
+    throw __error("Async Facets are only supported in the client environment.")
    define(thisFacet, {
     promise: {
      value: GATE.promise

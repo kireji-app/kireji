@@ -1,12 +1,11 @@
 {
  "name": "KirejiEditorSections",
- "extends": "mix",
+ "prototype": "mix.~",
  "order": [
   "about",
   "state-space",
   "state",
   "issues",
-  "child-part-list",
   "component-list",
   "inherited"
  ]

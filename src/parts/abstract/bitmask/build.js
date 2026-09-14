@@ -15,26 +15,26 @@ define(thisBitmask, {
   resolve() {
 
    if (!this.rootSubjects)
-    throw error("missing `rootSubjects` component")
+    throw __error("missing `rootSubjects` component")
 
    if (!Array.isArray(this.rootSubjects))
-    throw error("`rootSubjects` component must return an array")
+    throw __error("`rootSubjects` component must return an array")
 
-   const isFlat = typeof this.getChildSubjects !== "function"
+   const isFlat = typeof this.nodeToChildSubjects !== "function"
    const ignoreLeaves = this.manifest.ignoreLeaves
 
    if (isFlat && ignoreLeaves)
-    warn(error(`ignoring leaves without "getChildSubjects" component; there will be no selectable elements`))
+    warn(__error(`ignoring leaves without "nodeToChildSubjects" component; there will be no selectable elements`))
 
    /** @type {(subject: IPartAny, node: IBitmaskNode)} */
    const distributeNodeCreation = (subject, node) => {
 
     if (this.nodesBySubject.has(subject))
-     throw error("duplicate subjects are not supported")
+     throw __error("duplicate subjects are not supported")
 
     node.subject = subject
     this.nodesBySubject.set(subject, node)
-    const childSubjects = isFlat ? [] : this.getChildSubjects(node)
+    const childSubjects = isFlat ? [] : this.nodeToChildSubjects(node)
     node.isLeaf = childSubjects.length === 0
     node.index = this.nodeList.length
     this.nodeList.push(node)

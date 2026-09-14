@@ -1,0 +1,1 @@
+return new Matrix.constructors.Matrix4(...ARGS)

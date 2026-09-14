@@ -34,30 +34,31 @@ model.previewTabIndex = RID_IN === numberOfTabsOpen ? null : Number(RID_IN)
 if (numberOfTabsOpen) {
 
  // Prepare an empty Fenwick tree for converting availability-based indices to absolute indices.
- const fenwick = KMath.createFenwickTree(BigInt(allSubjects.length))
+ const fenwick = KMath.createFenwickTree(BigInt(allComponents.length))
 
  for (let currentTabIndex = 0n; currentTabIndex < numberOfTabsOpen; currentTabIndex++) {
 
   // Use mix-based logic to extract the current tab's availability-based item index.
-  const permutationFactorOfCurrentTabIndex = KirejiTabGroup.getPermutationFactor(numberOfTabsOpen, currentTabIndex)
-  const availabilityIndexOfActiveTabSubject = permutationRID / permutationFactorOfCurrentTabIndex
+  const permutationFactorOfCurrentTabIndex = KirejiTabGroup.findPermutationFactor(numberOfTabsOpen, currentTabIndex)
+  const availabilityIndexOfActiveTabComponent = permutationRID / permutationFactorOfCurrentTabIndex
   permutationRID %= permutationFactorOfCurrentTabIndex
 
-  // Use the Fenwick tree to obtain the true index of the tab subject in the list of all subjects.
-  const trueIndexOfActiveTabSubject = fenwick.indexOfPartialSum(availabilityIndexOfActiveTabSubject)
+  // Use the Fenwick tree to obtain the true index of the tab component in the list of all components.
+  const trueIndexOfActiveTabComponent = fenwick.indexOfPartialSum(availabilityIndexOfActiveTabComponent)
 
   // Consume that index of the Fenwick tree in preparation for the next iteration.
-  fenwick.remove(trueIndexOfActiveTabSubject)
+  fenwick.remove(trueIndexOfActiveTabComponent)
 
   // Use mix-based logic to extract the current tab's data payload.
   const instanceRID = Number(payloadRID % KirejiTabGroup.payloadCardinality)
   payloadRID /= KirejiTabGroup.payloadCardinality
 
-  const subject = allSubjects[Number(trueIndexOfActiveTabSubject)]
-  // Match the subject index with the actual subject.
+  const component = allComponents[Number(trueIndexOfActiveTabComponent)]
+
+  // Match the component index with the actual component.
   model.openTabs[currentTabIndex] = {
-   host: subject.kind === "part" ? subject.host : subject.owner.host,
-   filename: subject.kind === "file" ? subject.key : undefined,
+   host: component.kind === "part" ? component.value.host : component[".."].value.host,
+   componentName: component.kind !== "part" ? component.name : undefined,
    payload: instanceRID
   }
  }

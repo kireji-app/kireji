@@ -1,2 +1,2 @@
-base()
+__base()
 Q("#kireji-issue-modal").innerHTML = ""

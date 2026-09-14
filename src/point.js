@@ -11,14 +11,14 @@ Pointer.handle({
   const destinationVersion = pathname.match(/^\/(\d+\.\d+\.\d+)/)?.[1]
 
   if (destinationVersion)
-   throw error(`unexpected versioned link\n\t${TARGET_ELEMENT.href}`)
+   throw __error(`unexpected versioned link\n\t${TARGET_ELEMENT.href}`)
 
   if (host !== _.openTask.host) {
    if (lookup(host)) {
     if (pathname === "/" && !hash) {
      _.gotoPart(host)
-    } else warn(error(`cross-host navigation and canonical pathname are not yet handled because of ambiguity between changing the open part and linking to a canonical home state of the given part`))
-   } else warn(error(`can't find host "${host}" in ecosystem`))
+    } else warn(__error(`cross-host navigation and canonical pathname are not yet handled because of ambiguity between changing the open part and linking to a canonical home state of the given part`))
+   } else warn(__error(`can't find host "${host}" in ecosystem`))
    return
   }
 
@@ -26,8 +26,8 @@ Pointer.handle({
   const translatedRID = RID.fromPath(translatedPathname)
 
   if (_.rid !== translatedRID) {
-   setUndoPoint()
-   _.setRID(translatedRID)
+   addUndoPoint()
+   _.rid = translatedRID
   }
  },
  POINTER_EVENT,

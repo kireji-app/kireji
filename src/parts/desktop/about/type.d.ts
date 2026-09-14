@@ -19,15 +19,13 @@ declare interface IAboutApp
 
  // Properties.
  /** The number of bytes consumed by the service worker script that inlines the repository so that it can be sent to the user's browser as a single network fetch. */
- readonly offlineServerByteCount: number
+ readonly offlineServerTotalBytes: number
  /** The suggested maximum number of bytes that the service worker should be allowed to take up. */
  readonly offlineServerMaxBytes: number
- /** The percent obtained by dividing `AboutApp.offlineServerByteCount` by `AboutApp.offlineServerMaxBytes` */
+ /** The percent obtained by dividing `AboutApp.offlineServerTotalBytes` by `AboutApp.offlineServerMaxBytes` */
  readonly offlineServerUsedPercent: number
  /** The host name of the longest public host in the ecosystem. */
  readonly longestHost: string
- /** A cache of the generated pie charts for the vintage view. These charts don't change at runtime so they are cached the first time they are created. */
- readonly imageCache: Record<string, string>
  /** The recommended maximum number of characters for a URL in the ecosystem. */
  readonly maxURLLength: number
  /** The URL created by appending the longest host to the pathname made from the last RID of the ecosystem. */

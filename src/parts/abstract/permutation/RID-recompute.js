@@ -1,14 +1,13 @@
-setUndoPoint()
+addUndoPoint()
 
-thisPermutation.permutationRID = thisPermutation.getPermutationRID(thisPermutation.instances)
-thisPermutation.payloadRID = thisPermutation.getPayloadRID(thisPermutation.instances)
+thisPermutation.cachedPermutationRID = thisPermutation.permutationToRID(thisPermutation.instances)
+thisPermutation.payloadRID = thisPermutation.payloadToRID(thisPermutation.instances)
 
 const
  instanceCount = thisPermutation.instances.length,
  summarizedRID = thisPermutation.instanceOffsets[instanceCount] +
-  thisPermutation.permutationRID
+  thisPermutation.cachedPermutationRID
   * thisPermutation.payloadSizes[instanceCount]
   + thisPermutation.payloadRID
 
-if (thisPermutation.rid !== summarizedRID)
- thisPermutation.setRID(summarizedRID)
+thisPermutation.ensureRID(summarizedRID)

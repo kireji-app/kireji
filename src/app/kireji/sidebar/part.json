@@ -1,4 +1,4 @@
 {
  "name": "KirejiSidebar",
- "extends": "mix"
+ "prototype": "mix.~"
 }

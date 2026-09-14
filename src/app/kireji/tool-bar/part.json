@@ -1,11 +1,11 @@
 {
  "name": "KirejiToolBar",
- "extends": "match",
+ "prototype": "match.~",
  "actions": {
   "point": [
    "POINTER_EVENT",
    "TARGET_ELEMENT",
-   "VIEW_INDEX"
+   "BUTTON_SUBDOMAIN"
   ]
  }
 }

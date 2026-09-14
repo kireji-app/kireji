@@ -1,3 +1,6 @@
+if (typeof STRING !== "string")
+ throw __error(`unsupported type "${typeof STRING}", expected "string"`)
+
 return STRING
  .replaceAll(/&/g, '&amp;')
  .replaceAll(/"/g, '&quot;')

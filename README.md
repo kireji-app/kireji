@@ -16,33 +16,26 @@ The Kireji Project poses a question: **What if we could treat every web page as 
 > <sub>Note: This framework is currently in alpha. Expect breaking changes with each version. Check out the [Demo Ecosystem](https://github.com/kireji-app/demo#readme) to see a live project that uses this framework. Check back later to see if the framework has advanced into beta.</sub>
 
 ```bash
-# In an empty git repo.
-npm install kireji
+# Globally installs the latest version of the kireji framework.
+npm install -g kireji
 
-# To initialize an empty project:
-npx kireji init
+# Initializes an empty project.
+kireji init
 
-# To initialize a hello world project:
-npx kireji example
+# Initializes an empty project, then populates it with a "hello world" project.
+kireji example
 
-# The following commands require at least one git commit to work:
+# Get the current kireji version number:
+kireji version
 
-# Build a local testing server (enables debug tools and appends `.localhost:<port>` suffix to all origins).
-npx kireji debug
+# Pack and output the single-artifact build.
+kireji build [options]
 
-# Build a production server (no debug tools or locahost origin suffix).
-npx kireji build
-
-# Get the project and package version info:
-npx kireji version
-
-# Get the list of commands:
-npx kireji
-# Or:
-npx kireji help
+# List all commands and options.
+kireji --help
 ```
 
-More documentation is coming soon about how to define parts and components, work with the framework's premade parts and components, and make use of the framework's premade apps (which intimately integrate with your own app and allow you to inspect it in real-time) in development builds.
+More documentation is coming soon about how to define parts and components, work with the framework's premade parts and components, and make use of the framework's premade apps (like Kireji Viewer which intimately integrates with your project and allow you to inspect it in real-time) and games (like Minos, a simple polyomino game).
 
 ## Implementation
 
@@ -54,12 +47,13 @@ Parts act to refine the "Total Software Space" into a manageable set of **algebr
 This refinement is designed to provide:
 - **Guaranteed Functionality:** Ensuring every coordinate represents a stable, working app.
 - **Comprehensive Deep Linking:** Allowing every coordinate to be bookmarked and shared, retaining a full, multi-origin session state in the most compressed URL possible without reliance on cookies, servers, or user tracking.
-- **Part Encapsulation:** Defining apps as assemblies of stateful parts built on the MPHF-MVC backbone. Parts then assemble like LEGO® bricks, each assembly representing its own configuration space.
+- **Part Encapsulation:** Defining apps as assemblies of stateful parts built on the MPHF-MVC backbone. Parts assemble like LEGO® bricks, each assembly representing its own configuration space.
 - **Reactive Navigation:** Ensuring navigation from one coordinate to another changes only the page elements that need to change to reflect the new position.
+- **Simple Organization Structure** Expressing all behavior and resources as one of four kinds of _component_: `data`, `action`, `accessor`, and `part`. A part is are _named component set_ with a configuration space. Each component belongs to exactly one part and parts can inherit the component sets of other parts.
 
 ### Namespacing
 
-Parts are assigned a unique namespace that relates them to a web app's origin, for example:
+Parts are assigned a unique namespace based on the Domain Name System (DNS):
 
 ```js
 _.com.example
@@ -68,34 +62,35 @@ _.com.example.www.home
 _.com.example.www.blog
 ```
 
+This that relates them to a specific web app's domain name and organizes all the parts in world into one global namespace.
 ### Built-in Parts
 
-The framework's main part is the root part, a global object identified by `_`. This part is the root of the ecosystem part hierarchy, hosting both built-in and user-defined parts and components.
+The framework's main part is the root of the ecosystem part hierarchy, corresponding to the DNS root zone. It is available in all scripts via the global object `_` and hosts both kireji native and user-defined parts and components.
 
-#### Core Parts
-These parts are provided by the framework to act as MVC abstracts that handle MPHF arithmetic under the hood:
+#### Abstract Parts
+These parts create basic functionality and are provided by kireji to handle the majority of state space arithmetic and reactive state propagation under the hood:
 
 ```js
-_.parts.core.mix
-_.parts.core.match
-_.parts.core.clip
+_.parts.abstract.mix
+_.parts.abstract.match
+_.parts.abstract.clip
 ...
 ```
 
-#### Desktop Parts
-These parts are a collection of parts for bootstrapping, a Node.js server, server- and client-side rendering, a service worker and other functionality:
+#### Core Parts
+These parts provide fundamental behaviors like an HTTP server with server-side rendering, a service worker that keeps the app offline, and other functionality:
 ```js
 _
-_.parts.desktop.server
-_.parts.desktop.client
-_.parts.desktop.offlineServer
-_.parts.desktop.addressBar
+_.parts.core.server
+_.parts.core.client
+_.parts.core.offlineServer
+_.parts.core.addressBar
 ...
 ```
 
 ## Tech Stack
 
-The Kireji Web Framework does not import any third-party libraries, frameworks, or packages so that it can be reasoned about end-to-end as a self-contained and self-descriptive system.
+The Kireji Web Framework does not import any third-party libraries, frameworks, or packages so it can be reasoned about end-to-end as a self-contained and self-descriptive system.
 
 ## Status and License
 The Kireji Web Framework is in **Alpha**.

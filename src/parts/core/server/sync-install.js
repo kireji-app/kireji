@@ -10,7 +10,7 @@ const
  serviceHeader = {
   ETag: _.ETag,
   'Content-Type': 'application/javascript;charset=UTF-8',
-  'Cache-Control': `public, max-age=${_.command === "debug" ? 0 : 31536000}, immutable`,
+  'Cache-Control': `public, max-age=${config.debug ? 0 : 31536000}, immutable`,
   ...securityHeader
  },
  sitemapHeader = {
@@ -32,10 +32,10 @@ const
   proxy(host, pathname, ifNoneMatch, prefersDarkMode, ifModifiedSince) {
 
    let status, head, body, logMessage
-   const defaultRoute = `https://${host}/${_.version}/${_.landingHash}/`
+   const defaultRoute = `https://${host}${_.scope}${_.landingHash}/`
 
    prepareResponse: {
-    if (pathname === `/${_.version}/build.js`) {
+    if (pathname === `${_.scope}artifact.js`) {
 
      if (ifNoneMatch === _.ETag || ifNoneMatch === "W/" + _.ETag) {
       status = 304
@@ -47,15 +47,14 @@ const
      _.setRoute(defaultRoute)
      status = 200
      head = { ...serviceHeader }
-     body = _["build.js"]
+     body = _.artifact
      logMessage = "Serving Artifact"
      break prepareResponse
-
     }
 
-    if (pathname === `/${_.version}` || pathname === `/${_.version}/`) {
+    if (pathname === `/${_.majorVersion}` || pathname === `${_.scope}`) {
      status = 301
-     head = { 'Location': `/${_.version}/${_.landingHash}/`, ...securityHeader }
+     head = { 'Location': `${_.scope}${_.landingHash}/`, ...securityHeader }
      logMessage = "Normalizing URL"
      break prepareResponse
     }
@@ -74,7 +73,7 @@ const
    return { status, head, body, logMessage }
   },
   decode(segment) {
-   _.setRID(RID.fromHash(segment))
+   _.rid = RID.fromHash(segment)
    return _.model
   },
   encode(model) {
@@ -89,27 +88,6 @@ if (environment === "node-module") {
  return
 }
 
-logScope(1, `\nCreating Deployment Artifact`, log => {
- const
-  { existsSync, mkdirSync, writeFileSync } = require("fs"),
-  { join } = require("path"),
-  archiveFolder = join(__dirname, "../../../.versions"),
-  artifactPath = `${archiveFolder}/${_.version}.js`
-
- log(`Saving artifact to ${artifactPath}`)
-
- if (!existsSync(archiveFolder))
-  mkdirSync(archiveFolder)
-
- writeFileSync(artifactPath, _["build.js"])
-
- log("Success.")
-})
-
-logScope(2, `\nDeployment Artifact Stats`, () => {
- logStringSize(1, _["build.js"])
-})
-
 const httpServer = require('http').createServer((request, response) => logServerScope(
  new Date().toLocaleString(),
  request.headers["x-real-ip"] ?? "local-self",
@@ -118,7 +96,7 @@ const httpServer = require('http').createServer((request, response) => logServer
   let status, head = {}, body, logMessage
   let host = request.headers.host
   const { href, pathname, searchParams } = new URL(`https://${host}${request.url}`)
-  const devSuffix = "localhost:" + _.port
+  const devSuffix = "localhost:" + config.port
   const isLocalRequest = host.endsWith(devSuffix)
 
   if (isLocalRequest)
@@ -126,14 +104,14 @@ const httpServer = require('http').createServer((request, response) => logServer
 
   function createErrorPage(reason) {
    try {
-    ({ status, body, logMessage } = Abstract.error.getErrorResponse(reason, host))
+    ({ status, body, logMessage } = Abstract.error.generateErrorResponse(reason, host))
     head = { ...indexHeader }
    } catch (metaError) {
     status = 500
     head = { ...indexHeader }
     body = "<h1>Server Meta Error</h1><p>A server error occurred. Then, a second error was encountered while trying to generate the server error page.</p>"
     logMessage = "Meta Error"
-    logError(metaError)
+    error(metaError)
    }
   }
 
@@ -142,7 +120,7 @@ const httpServer = require('http').createServer((request, response) => logServer
    if (pathname === '/-v') {
     status = 200
     head = { 'Content-Type': 'text/plain', ...securityHeader }
-    body = _.version
+    body = _.majorVersion + ""
     logMessage = "Serving Version"
     return
    }
@@ -156,13 +134,13 @@ const httpServer = require('http').createServer((request, response) => logServer
    if (pathname.endsWith(".map"))
     return createErrorPage(`Config 404:.map file`)
 
-   if (isLocalRequest && !(_.publicHosts.split(" ").includes(host))) {
+   if (isLocalRequest && !(config.publicHosts.includes(host))) {
     /* This is handled by the reverse proxy when not testing locally. */
     if (host && host.startsWith("www."))
      host = host.slice(4)
 
-    if (!(_.publicHosts.split(" ").includes(host)))
-     host = _.defaultHost
+    if (!(config.publicHosts.includes(host)))
+     host = config.defaultHost
 
     status = 302
     head = { 'Location': `http://${host}.${devSuffix}${pathname}`, ...securityHeader }
@@ -194,11 +172,11 @@ const httpServer = require('http').createServer((request, response) => logServer
     return
    }
 
-   const destinationVersion = pathname.match(/^\/(\d+\.\d+\.\d+)/)?.[1]
+   const destinationVersion = pathname.match(/^\/(\d+)/)?.[1]
 
    if (!destinationVersion) {
     status = 302
-    _.setRoute(`https://${host}/${_.version}/${_.landingHash}/`)
+    _.setRoute(`https://${host}${_.scope}${_.landingHash}/`)
     const translatedPathname = pathname === "/" ? RID.toPath(_.rid) : _.translateCanonicalPathname(host, pathname)
     head = { 'Location': translatedPathname, ...securityHeader }
     logMessage = "Translating Pathname"
@@ -208,7 +186,8 @@ const httpServer = require('http').createServer((request, response) => logServer
    /** @type {IVersionedExports} */
    let destinationExports
    try {
-    destinationExports = destinationVersion === _.version ? currentExports : require(`../../../.versions/${destinationVersion}.js`)
+    // TODO: generalize how we seek for other versions. They now live in the same folder as this one.
+    destinationExports = +destinationVersion === _.majorVersion ? currentExports : require(`../../../.versions/${destinationVersion}.js`)
    } catch {
     return createErrorPage(`Bad Version: ${destinationVersion}`)
    }
@@ -256,7 +235,7 @@ const httpServer = require('http').createServer((request, response) => logServer
    response.end(body)
   }
 
-  if (_.command === "debug") {
+  if (config.debug) {
    // Allow uncaught errors to crash the server when testing locally.
    prepareResponse()
    writeResponse()
@@ -270,4 +249,4 @@ const httpServer = require('http').createServer((request, response) => logServer
  }
 ))
 
-httpServer.listen(+_.port, () => logScope(0, `${Server.title} Ready - http://localhost:${_.port}`))
+httpServer.listen(config.port, () => logScope(0, `${Server.title} Ready - http://localhost:${config.port}`))

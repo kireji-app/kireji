@@ -1,6 +1,6 @@
 {
  "name": "Graphics",
- "extends": "facet",
+ "prototype": "facet.~",
  "actions": {
   "buffer-create": [
    "TYPED_ARRAY",

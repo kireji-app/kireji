@@ -1,1 +1,1 @@
-document.body.classList.remove(thisBodyMode.key)
+document.body.classList.remove(thisBodyMode.subdomain)

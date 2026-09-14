@@ -2,7 +2,7 @@ thisPart.subparts.sort((() => {
 
  if (Array.isArray(thisPart.manifest.order)) {
   // If there is a custom order defined, just use that.
-  return (a, b) => thisPart.manifest.order.indexOf(a.key) - thisPart.manifest.order.indexOf(b.key)
+  return (a, b) => thisPart.manifest.order.indexOf(a.subdomain) - thisPart.manifest.order.indexOf(b.subdomain)
  }
 
  /* Otherwise, sort ascending by cardinality to optimize RID encoding:

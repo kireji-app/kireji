@@ -1,6 +1,6 @@
 {
  "name": "KirejiIssueFiltersStatus",
- "extends": "mix",
+ "prototype": "mix.~",
  "order": [
   "to-do",
   "doing",

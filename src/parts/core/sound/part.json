@@ -1,6 +1,6 @@
 {
  "name": "Sound",
- "extends": "facet",
+ "prototype": "facet.~",
  "actions": {
   "frequency-tone-to": [
    "TONE = 69"

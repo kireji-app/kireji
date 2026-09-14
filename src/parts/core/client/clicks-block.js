@@ -8,7 +8,7 @@ if (clickHandler) {
  if (part[actionName] && typeof part[actionName] === "function")
   part[actionName](...args)
  else
-  throw error(`can't find action "${actionName}"`)
+  throw __error(`can't find action "${actionName}"`)
 
  return
 }

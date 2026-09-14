@@ -1,6 +1,6 @@
 Pointer.handle({
  click() {
-  Debug.setRID(1n, true)
+  Debug.toggleRID()
  },
  POINTER_EVENT,
  TARGET_ELEMENT,

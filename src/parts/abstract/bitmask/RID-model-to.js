@@ -5,15 +5,15 @@ let resultRID = 0n
 
 for (const model of MODEL) {
 
- const selectedNode = thisBitmask.getNodeFromModel(model)
+ const selectedNode = thisBitmask.nodeFromModel(model)
 
  if (!selectedNode) {
-  warn(error(`can't find node corresponding to model "${JSON.stringify(model)}"`))
+  warn(__error(`can't find node corresponding to model "${JSON.stringify(model)}"`))
   continue
  }
 
  if (!thisBitmask.maskedNodeList.includes(selectedNode)) {
-  warn(error(`node corresponding to model "${JSON.stringify(model)}" does not participate in masking`))
+  warn(__error(`node corresponding to model "${JSON.stringify(model)}" does not participate in masking`))
   continue
  }
 
@@ -21,6 +21,6 @@ for (const model of MODEL) {
 }
 
 if (resultRID >= thisPart.cardinality || resultRID < 0n)
- throw error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
+ throw __error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
 
 return resultRID

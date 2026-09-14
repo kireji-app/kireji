@@ -1,0 +1,8 @@
+{
+ "abstract": true,
+ "actions": {
+  "subject_set": [
+   "PART_IN"
+  ]
+ }
+}

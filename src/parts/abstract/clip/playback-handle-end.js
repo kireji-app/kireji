@@ -1,16 +1,16 @@
-const options = {
+const playbackEndBehaviors = {
  autoplay() {
   if ("next" in thisClip)
    thisClip.next()
   else
-   thisClip[".."].setRID(1n, true)
+   thisClip[".."].toggleRID()
  },
  autoplayInto() {
-  throw error('autoPlayInto not implemented yet')
+  throw __error('autoPlayInto not implemented yet')
  },
  loop() {
-  thisClip.setRID(1n, true)
+  thisClip.toggleRID()
  }
 }
 
-options[thisClip.endOfPlaybackBehavior]()
+playbackEndBehaviors[thisClip.endOfPlaybackBehavior]()

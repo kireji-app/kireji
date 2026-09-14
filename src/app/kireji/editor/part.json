@@ -1,11 +1,11 @@
 {
  "name": "KirejiEditor",
- "extends": "mix",
+ "prototype": "mix.~",
  "actions": {
   "point": [
    "POINTER_EVENT",
    "TARGET_ELEMENT",
-   "SUBJECT_INDEX",
+   "COMPONENT_INDEX",
    "TAB_PAYLOAD = 0n"
   ],
   "point-close": [

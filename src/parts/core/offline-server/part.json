@@ -1,4 +1,4 @@
 {
  "name": "OfflineServer",
- "extends": "facet"
+ "prototype": "facet.~"
 }

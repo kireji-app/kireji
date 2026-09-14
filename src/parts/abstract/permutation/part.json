@@ -4,7 +4,7 @@
   "model-validate-instance": [
    "MODEL"
   ],
-  "RID-get-permutation": [
+  "RID-permutation-to": [
    "INSTANCES"
   ],
   "RID-distribute-instance": [
@@ -17,10 +17,10 @@
   "subject-instance-to": [
    "INSTANCE"
   ],
-  "RID-get-payload": [
+  "RID-payload-to": [
    "INSTANCES"
   ],
-  "factor-get-permutation": [
+  "factor-find-permutation": [
    "INSTANCE_COUNT",
    "CURRENT_INSTANCE_INDEX"
   ],

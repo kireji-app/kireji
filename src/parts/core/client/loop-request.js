@@ -6,5 +6,5 @@ requestAnimationFrame(now => {
  Client.fps = Math.round(1000 / Client.meanFrameTime)
  Client.now = now
  _.distributeLoop()
- recurse(now)
+ __recurse(now)
 })

@@ -20,12 +20,12 @@ Client.promise.then(() => {
 
    if (!inRect(pointerEvent, Q("#issue-filter-dropdown").getBoundingClientRect())) {
 
-    if (inRect(pointerEvent, Q("#issue-tracker_kireji_app .issue-table").getBoundingClientRect()) || inRect(pointerEvent, Q(`#issue-tracker_kireji_app .header>.issue-filter-${KirejiIssuesActiveOverlay.arm.key}`).getBoundingClientRect())) {
+    if (inRect(pointerEvent, Q("#issue-tracker_kireji_app .issue-table").getBoundingClientRect()) || inRect(pointerEvent, Q(`#issue-tracker_kireji_app .header>.issue-filter-${KirejiIssuesActiveOverlay.arm.subdomain}`).getBoundingClientRect())) {
      pointerEvent.stopPropagation()
      pointerEvent.preventDefault()
     }
 
-    KirejiIssuesActiveOverlay.setModel("command-palette")
+    KirejiIssuesActiveOverlay.arm = KirejiIssueCommandPalette
    }
   }
 

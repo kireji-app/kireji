@@ -1,0 +1,23 @@
+Why Back Up Your Work?
+
+It is advisable to bookmark your favorite ecosystem state(s) before experimenting with them in the terminal.
+
+1. The Persistent Ecosystem State
+
+Think of the URL of this page as a memory card that has all your saved games and settings on it across the entire ecosystem. These files are packed together inside the URL itself, not on the cloud. In this way, each URL you bookmark is its own, independent snapshot of the whole ecosystem.
+
+If you have progress worth keeping (like hours of gameplay and achievements in one of the included games), consider bookmarking the current state (or copying and pasting the URL somewhere safe) as a backup before experimenting with the terminal.
+
+2. The Transient Terminal State
+
+The terminal lets you execute raw JavaScript directly on ecosystem components. You can use it to modify app internals, test scripts, or experiment with things like game mechanics that wouldn't normally be exposed. It lets you temporarily enter states that aren't represented by the ecosystem's URL.
+
+Your terminal command history, edits, intermediate objects, etc. create an arbitrarily complex transient state that deliberately has no URL representation. Refreshing this page (or navigating to another app in the ecosystem) clears the terminal's local state. This erases all command history, in-progress edits, and anything else that falls outside of the valid state space.
+
+3. Changing the Persistent State in the Terminal
+
+The terminal can still be used to make changes to the persistent ecosystem state, such as cheating to give yourself points or trophies in a game. These changes will be kept even after a refresh. The terminal itself, for example, remembers the last domain you navigated into because that detail is encoded in the URL.
+
+4. Redefining the Persistent State Space
+
+If you use the terminal to make changes to the code that defines the state space itself, the URL machinery no longer describes the same mathematical space. At that point, persistence is no longer trustworthy. When you refresh the page, the results will be unpredictable. If you have progress worth keeping, bookmark the URL or copy and paste it somewhere safe as a backup first.

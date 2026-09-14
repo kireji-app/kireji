@@ -25,4 +25,3 @@ declare type IKirejiAppSidebarPart =
 
 declare const KirejiSidebar: IKirejiAppSidebar
 type KirejiSidebar = T
-declare const SUBJECT: IPartAny

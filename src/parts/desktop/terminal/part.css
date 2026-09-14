@@ -1,0 +1,36 @@
+#terminal_desktop_parts {
+ padding: var(--spacing);
+ font-family: var(--system-ui-mono);
+ background-color: var(--bg-page);
+ color: var(--fg-page);
+ overflow-y: auto;
+ cursor: text;
+
+ .directory {
+  color: var(--fg-mode-er);
+ }
+
+ * {
+  white-space: pre-wrap;
+ }
+
+ .console {
+  color: var(--fg-mode);
+ }
+
+ .input {
+  caret-shape: underscore;
+  caret-shape: block;
+  caret-color: var(--fg-mode-er);
+  outline: none;
+  border: none;
+ }
+
+ .method-error {
+  color: red;
+ }
+
+ .method-warn {
+  color: orange;
+ }
+}

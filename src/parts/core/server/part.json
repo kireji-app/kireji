@@ -1,4 +1,4 @@
 {
  "name": "Server",
- "extends": "facet"
+ "prototype": "facet.~"
 }

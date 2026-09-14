@@ -1,7 +1,7 @@
 const manifestLink = Q('link[rel="manifest"]')
 
 if (manifestLink && !manifestLink.hasAttribute("href"))
- manifestLink.setAttribute("href", `/${_.version}/pwa.json`)
+ manifestLink.setAttribute("href", `${_.scope}pwa.json`)
 
 const faviconLinks = document.querySelectorAll('link.favicon')
 

@@ -4,7 +4,7 @@ thisScroller.content = Q(thisScroller.query + ">scroller->scroll-content")
 thisScroller.thumb = Q(thisScroller.query + ">scroll-bar>thumb-")
 
 if (!thisScroller.container || !thisScroller.scrollBar || !thisScroller.content || !thisScroller.thumb)
- throw error(`query "${thisScroller.query}" didn't select any scroller components - make sure to use scroller.wrap to wrap the HTML contents of the element`)
+ throw __error(`query "${thisScroller.query}" didn't select any scroller components - make sure to use scroller.wrap to wrap the HTML contents of the element`)
 
 // Listen for changes.
 thisScroller.container.addEventListener("scroll", thisScroller.listener, { passive: true })

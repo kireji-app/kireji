@@ -1,1 +1,0 @@
-return thisPart.subparts[Symbol.iterator]()

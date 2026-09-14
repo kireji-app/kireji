@@ -1,6 +1,6 @@
 {
  "abstract": true,
- "extends": "app",
+ "prototype": "app.~",
  "walkingSpeed": 142,
  "sprintingSpeed": 240,
  "mouseSensitivity": 0.5,

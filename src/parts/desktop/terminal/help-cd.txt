@@ -1,0 +1,35 @@
+The `cd` command changes which domain is currently occupied. It expects one argument which is resolved according to the following rules (these examples assume the terminal is occupying "www.example.com."):
+
+ - The dot (.) is the name of the ecosystem root.
+      cd .          ->  .
+
+ - Arguments ending with one dot are resolved against the ecosystem root.
+      cd a.         ->  a.
+      cd a.b.       ->  a.b.
+      cd a.b.c.     ->  a.b.c.
+
+ - The tilde (~) represents "abstract.parts"
+      cd ~          ->  abstract.parts.
+
+ - Arguments ending with a tilde (~) are resolved against "abstract.parts."
+      cd mix.~      ->  mix.abstract.parts.
+      cd match.~    ->  match.abstract.parts.
+      cd a.b.~      ->  a.b.abstract.parts.
+
+ - The empty argument refers to the current domain.
+      cd            ->  www.example.com.
+
+ - Two or more dots refer to ancestors of the current domain.
+      cd ..         ->  example.com.
+      cd ...        ->  com.
+      cd ....       ->  .
+
+ - Arguments ending in two or more dots are resolved against ancestor domains.
+      cd a.b.c..    ->  a.b.c.example.com.
+      cd a.b.c...   ->  a.b.c.com.
+      cd a.b.c....  ->  a.b.c.
+
+ - Arguments not ending in "." or "~" are resolved against the current domain.
+      cd a          ->  a.www.example.com.
+      cd a.b        ->  a.b.www.example.com.
+      cd a.b.c      ->  a.b.c.www.example.com.

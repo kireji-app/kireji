@@ -8,9 +8,9 @@ declare interface IKirejiAppTabGroup
  /** The current preview tab, equal to `KirejiTabGroup.openTabs[KirejiTabGroup.previewTabIndex]` */
  readonly "previewTab": IKirejiAppTabGroupTab
  /** Returns the specific permutation ID of the given array of tab models without changing the state of the tab group. */
- readonly getPermutationRID(TABS: IKirejiAppTabGroupTabArray): bigint
+ readonly permutationToRID(TABS: IKirejiAppTabGroupTabArray): bigint
  /** Returns the specific payload ID of the given array of tab models without changing the state of the tab group. */
- readonly getPayloadRID(TABS: IKirejiAppTabGroupTabArray): bigint
+ readonly payloadToRID(TABS: IKirejiAppTabGroupTabArray): bigint
  /** Sets the tab group RID based on the current distributed model data by adding and multiplying cached properties, recomputing them if RECOMPUTE_OPEN_TABS is true. If the active tab has changed, it resets the editor scroller and frames the new active item in any open sidebar. */
  readonly recomputeRID(RECOMPUTE_OPEN_TABS: boolean = false): bigint
  /** Updates the state fields for the currently active part part, if it is a summary view. */
@@ -39,7 +39,7 @@ declare interface IKirejiAppTabGroup
  /** The set of viewed tab objects corresponding to the current `KirejiTabGroup.viewedPermutationRID`. */
  readonly viewedOpenTabs: IKirejiAppTabGroupTabArray
  /** A subindex representing which permutation of k open tabs is assigned. */
- readonly permutationRID: bigint
+ readonly cachedPermutationRID: bigint
  /** A subindex representing the combined per-tab payload data for the k open tabs. */
  readonly payloadRID: bigint
  readonly openTabs: IKirejiAppTabGroupTabArray
@@ -54,7 +54,7 @@ declare interface IKirejiAppTabGroup
 declare type IKirejiAppTabGroupTabArray = IKirejiAppTabGroupTab[]
 
 declare interface IKirejiAppTabGroupTab {
- readonly subject: Subject
+ readonly component: IComponentDefinitionAny
  readonly payload: bigint
 }
 
@@ -64,6 +64,4 @@ type KirejiTabGroup = T
 declare const TAB_INDEX: number
 /** The host part of the given tab. @remarks Only in `renderTabHTML` action. */
 declare const TAB_PART: IPartAny
-/** The filename of the given tab. @remarks Only in `renderTabHTML` action. */
-declare const TAB_FILENAME: string
 declare const TABS: IKirejiAppTabGroupTabArray

@@ -4,7 +4,7 @@ define(thisWalkable, {
  position: { value: Vector.xyz() },
  data: {
   resolve() {
-   return thisWalkable.getData()
+   return thisWalkable.importData()
   }
  },
  cardinality: {
@@ -59,7 +59,7 @@ define(thisWalkable, {
       // This row doesn't have a full pixel. Adjust the z-range.
       if (z <= zRange.min + 1) zRange.min = z + 1
       else if (z >= zRange.max - 1) zRange.max = z - 1
-      else throw error("unexpected tri geometry")
+      else throw __error("unexpected tri geometry")
       continue
      }
 

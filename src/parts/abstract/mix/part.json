@@ -5,5 +5,8 @@
    "FACTORS",
    "DEPTH"
   ]
- }
+ },
+ "reservedKeys": [
+  "placeValues"
+ ]
 }

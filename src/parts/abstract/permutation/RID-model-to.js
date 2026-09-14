@@ -14,11 +14,11 @@ for (let i = 0n; i < MODEL.instances.length; i++) {
 const numberOfInstances = validInstances.length
 
 const resultRID = thisPermutation.instanceOffsets[numberOfInstances] +
- thisPermutation.getPermutationRID(validInstances)
+ thisPermutation.permutationToRID(validInstances)
  * thisPermutation.payloadSizes[numberOfInstances]
- + thisPermutation.getPayloadRID(validInstances)
+ + thisPermutation.payloadToRID(validInstances)
 
 if (resultRID >= thisPart.cardinality || resultRID < 0n)
- throw error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
+ throw __error(`RID out of range\n\tRID:${resultRID}\n\tRange: [0, ${thisPart.cardinality}]`)
 
 return resultRID

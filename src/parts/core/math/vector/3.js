@@ -1,0 +1,1 @@
+return new Vector.constructors.Vector3(...ARGS)

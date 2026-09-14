@@ -1,0 +1,1 @@
+return KirejiSidebar[KirejiToolBar.arm.subdomain]

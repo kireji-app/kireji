@@ -1,13 +1,13 @@
 if (!thisPart.isInstance)
- throw error(`can't detach from abstract part`)
+ throw __error(`can't detach from abstract part`)
 
 if (typeof EVENT_TYPE !== "string")
- throw error(`EVENT_TYPE must be a string`)
+ throw __error(`EVENT_TYPE must be a string`)
 
 if (!(EVENT_TYPE in thisPart.callbacks))
- throw error(`unknown event type "${EVENT_TYPE}"`)
+ throw __error(`unknown event type "${EVENT_TYPE}"`)
 
 if (!(Base.isPrototypeOf(RECEIVER)))
- throw error(`${EVENT_TYPE} receiver must be a part`)
+ throw __error(`${EVENT_TYPE} receiver must be a part`)
 
 delete thisPart.callbacks[EVENT_TYPE][RECEIVER.host + ":" + CALLBACK_NAME]

@@ -1,0 +1,1 @@
+return (KirejiSidebar.open.model ? `<side-bar>${KirejiSidebar["view.html"]}</side-bar>` : "") + KirejiSidebar.width["part.html"]

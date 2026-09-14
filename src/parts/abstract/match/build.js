@@ -1,5 +1,5 @@
 define(thisMatch, {
- arm: { value: null, writable: true },
+ _arm: { value: null, writable: true },
  offsets: { value: new Map() },
  cardinality: {
   resolve() {

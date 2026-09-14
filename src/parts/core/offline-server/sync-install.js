@@ -1,8 +1,3 @@
-const supportedFiles = {
- "build.js": "text/javascript",
- "pwa.json": "application/json"
-}
-
 globalThis.onfetch = event => logServerScope(
  new Date().toLocaleString(),
  "offline-server-self",
@@ -26,28 +21,27 @@ globalThis.onfetch = event => logServerScope(
      break respond
     }
 
-    if (pathname === `/${_.version}/`) {
+    if (pathname === `${_.scope}`) {
      status = 301
-     head = { 'Location': `/${_.version}/${_.landingHash}/` }
+     head = { 'Location': `${_.scope}${_.landingHash}/` }
      logMessage = "Normalizing URL"
      break respond
     }
 
-    const [, version, filename] = pathname.split("/")
-    const isSupportedFile = filename in supportedFiles
-    _.setRoute((isSupportedFile || filename === undefined) ? `https://${host}/${_.version}/${_.landingHash}/` : `https://${host}${pathname}`)
-    // Color.device.light = event.request.headers.get("sec-ch-prefers-color-scheme") !== 'dark'
-    status = !isSupportedFile && _.openTask.prototype.host === "error.abstract.parts" ? _.openTask.status : 200
+    const [, , filename] = pathname.split("/")
+    const isArtifact = filename === "artifact.js"
+    _.setRoute((isArtifact || filename === undefined) ? `https://${host}${_.scope}${_.landingHash}/` : `https://${host}${pathname}`)
+    status = isArtifact ? 200 : _.openTask.status
     head = {
-     "content-type": (isSupportedFile ? supportedFiles[filename] : "text/html") + ';charset=UTF-8',
+     "content-type": `text/${isArtifact ? "javascript" : "html"};charset=UTF-8`,
      "expires": "Sun, 20 Jul 1969 20:17:00 UTC",
     }
-    body = _[isSupportedFile ? filename : "part.html"]
-    logMessage = isSupportedFile ? ("Serving Artifact", "Serving File") : "Serving Snapshot"
+    body = _[isArtifact ? "artifact" : "part.html"]
+    logMessage = isArtifact ? "Serving Artifact" : "Serving Snapshot"
    }
   } catch (respondError) {
    try {
-    const payload = Abstract.error.getErrorResponse("" + respondError, host)
+    const payload = Abstract.error.generateErrorResponse("" + respondError, host)
 
     status = payload.status
     head = {
@@ -57,7 +51,7 @@ globalThis.onfetch = event => logServerScope(
     body = payload.body
     logMessage = payload.logMessage
    } catch (metaError) {
-    logError(metaError)
+    error(metaError)
     event.respondWith(Promise.reject(metaError))
    }
   } finally {
@@ -89,6 +83,6 @@ globalThis.onmessage = ({ data: { code, payload }, source }) => {
    break
 
   default:
-   logError('Unsupported Offline Server Message: ' + code)
+   error('Unsupported Offline Server Message: ' + code)
  }
 }

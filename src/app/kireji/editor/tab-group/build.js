@@ -23,17 +23,17 @@ define(KirejiTabGroup, {
  cardinality: {
   resolve() {
    // Memoize the permutation data.
-   const subjectCount = BigInt(allSubjects.length)
+   const componentCount = BigInt(allComponents.length)
 
    let cardinality = 1n
 
-   for (let tabCount = 1n, permutationSize = 1n, payloadSize = 1n; tabCount <= subjectCount; tabCount++) {
+   for (let tabCount = 1n, permutationSize = 1n, payloadSize = 1n; tabCount <= componentCount; tabCount++) {
 
     if (tabCount > this.maxTabCount)
      continue
 
     // Increase the permutation size based on tab count.
-    permutationSize *= subjectCount - tabCount + 1n
+    permutationSize *= componentCount - tabCount + 1n
 
     // Increase the payload size.
     payloadSize *= this.payloadCardinality
@@ -59,7 +59,7 @@ define(KirejiTabGroup, {
    return cardinality
   }
  },
- permutationRID: {
+ cachedPermutationRID: {
   value: null,
   writable: true
  },

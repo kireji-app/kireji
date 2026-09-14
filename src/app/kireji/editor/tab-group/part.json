@@ -2,23 +2,23 @@
  "name": "KirejiTabGroup",
  "actions": {
   "HTML-render-tab": [
-   "TAB_SUBJECT",
+   "TAB_COMPONENT",
    "TAB_PAYLOAD",
    "TAB_INDEX"
   ],
   "listener": [
    "SENDER"
   ],
-  "RID-get-permutation": [
+  "RID-permutation-to": [
    "TABS"
   ],
-  "RID-get-payload": [
+  "RID-payload-to": [
    "TABS"
   ],
   "RID-recompute": [
    "RECOMPUTE_OPEN_TABS"
   ],
-  "factor-get-permutation": [
+  "factor-find-permutation": [
    "NUMBER_OF_TABS_OPEN",
    "CURRENT_TAB_INDEX"
   ]

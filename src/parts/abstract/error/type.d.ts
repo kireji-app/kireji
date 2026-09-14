@@ -7,11 +7,11 @@ declare interface IErrorApp<TOwner>
  /** The displayed error message. */
  readonly "message.html": string
  /** Returns the CSS for a stylized error page using the given message to compute the dynamic font size. */
- readonly getErrorCSS(MESSAGE: string): string
+ readonly generateErrorCSS(MESSAGE: string): string
  /** Returns a stylized error page for the given message and status. */
- readonly getErrorHTML(STATUS: string | number, MESSAGE: string): string
+ readonly generateErrorHTML(STATUS: string | number, MESSAGE: string): string
  /** Returns an object based on the given error string which can be used to update an error response. */
- readonly getErrorResponse(ERROR_STRING: string, REQUEST_HOST: string): string
+ readonly generateErrorResponse(ERROR_STRING: string, REQUEST_HOST: string): string
 }
 
 declare type IErrorAppAny =

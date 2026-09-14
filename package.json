@@ -1,16 +1,24 @@
 {
  "name": "kireji",
- "version": "0.18.0",
+ "version": "0.20.0",
  "description": "A web framework for stateful, entropy-perfect, multi-origin web apps. Currently in alpha. Expect breaking changes for version 0. Use with caution!",
  "files": [
-  "src/",
   "bin/",
+  "lib/",
+  "src/",
+  "kireji.js",
+  "README.md",
+  "type.d.ts",
   "LICENSE.md",
-  "README.md"
+  "kireji.json",
+  "package.json",
+  "jsconfig.json",
+  "schema.part.json",
+  "schema.kireji.json"
  ],
  "type": "commonjs",
  "bin": {
-  "kireji": "./src/build.js"
+  "kireji": "./kireji.js"
  },
  "repository": {
   "type": "git",
@@ -45,8 +53,13 @@
  "exports": {
   ".": {
    "types": "./src/type.d.ts",
-   "default": "./src/build.js"
+   "default": "./kireji.js"
   }
  },
- "homepage": "https://github.com/kireji-app/kireji#readme"
+ "homepage": "https://github.com/kireji-app/kireji#readme",
+ "devDependencies": {
+  "@types/node": "^26.4.0",
+  "@webgpu/types": "^0.1.72",
+  "json-schema-typed": "^8.0.2"
+ }
 }

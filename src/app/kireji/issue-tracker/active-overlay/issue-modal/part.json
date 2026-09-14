@@ -1,4 +1,4 @@
 {
  "name": "KirejiIssueModal",
- "extends": "sections"
+ "prototype": "sections.~"
 }

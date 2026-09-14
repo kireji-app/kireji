@@ -4,11 +4,11 @@ const {
  status
 } = KirejiIssueFilters.model
 
-const key = by === "date" ? "key" : by
+const sortingPropertyKey = by === "date" ? "subdomain" : by
 
 return ISSUES
  .filter(issue => status[issue.status] && priority[issue.priority.toLowerCase()])
- .sort(({ [key]: a }, { [key]: b }) => {
+ .sort(({ [sortingPropertyKey]: a }, { [sortingPropertyKey]: b }) => {
 
   /** @type {IMix<IKirejiIssueFilters, IBoolean<IPartAny>>} */
   const filterPart = KirejiIssueFilters[by]

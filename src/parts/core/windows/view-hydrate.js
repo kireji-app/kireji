@@ -1,4 +1,4 @@
-base()
+__base()
 
 if (_.openTask !== Desktop) {
  Client.promise.then(() => {

@@ -1,0 +1,1 @@
+Warning: this terminal lets you execute JavaScript on ecosystem components. Consider bookmarking the page as a backup before you proceed. Type `backup` for more info or type `?` for general help and common commands.

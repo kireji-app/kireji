@@ -4,6 +4,15 @@
   "RID-collect": [
    "ARMS",
    "DEPTH"
+  ],
+  "arm_set": [
+   "ARM_IN",
+   "ARM_RID = 0n",
+   "SKIP_RUNTIME_STATE_DISTRIBUTION"
   ]
- }
+ },
+ "reservedKeys": [
+  "_arm",
+  "offsets"
+ ]
 }

@@ -10,7 +10,7 @@ declare interface IKirejiAppEditor
  // Components.
  readonly "crumbs.html": string
  readonly "summary-view.html": string
- readonly "file-view.html": string
+ readonly "code-view.html": string
  readonly "background.svg": string
  /** Creates a new drag-drop-activate session for a tab. If one already exists (multi-touch), the call is ignored.
   * 
@@ -19,10 +19,10 @@ declare interface IKirejiAppEditor
   * - If the session ends over the tab group, the tab will be moved to the slot nearest the pointer.
   * 
   * If TARGET_ELEMENT is not a tab:
-  * - SUBJECT_INDEX is required to identify a tab.
+  * - COMPONENT_INDEX is required to identify a tab.
   * - If the session ends over the tab group, the tab will be  moved to (or created at) the slot nearest the pointer and activated.
   * - If the session ends over TARGET_ELEMENT, the tab will be found (or created at the end of the tab group) and activated. */
- readonly point(POINTER_EVENT: PointerEvent, TARGET_ELEMENT: HTMLElement, SUBJECT_INDEX?: number): void
+ readonly point(POINTER_EVENT: PointerEvent, TARGET_ELEMENT: HTMLElement, COMPONENT_INDEX?: number): void
  readonly closePoint(POINTER_EVENT: PointerEvent, TARGET_ELEMENT: HTMLElement): void
 }
 

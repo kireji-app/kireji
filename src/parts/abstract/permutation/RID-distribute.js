@@ -23,10 +23,10 @@ let permutationRID = RID_IN % thisPermutation.permutationSizes[instanceCount]
 RID_IN /= thisPermutation.permutationSizes[instanceCount]
 
 // Conditionally extract the data about the instance thisPermutation.
-if (instanceCount !== thisPermutation.instances.length || thisPermutation.permutationRID !== permutationRID || thisPermutation.payloadRID !== payloadRID) {
+if (instanceCount !== thisPermutation.instances.length || thisPermutation.cachedPermutationRID !== permutationRID || thisPermutation.payloadRID !== payloadRID) {
 
  // Cache the thisPermutation RID to avoid unnecessarily repeating this expensive operation.
- thisPermutation.permutationRID = permutationRID
+ thisPermutation.cachedPermutationRID = permutationRID
  thisPermutation.payloadRID = payloadRID
 
  // Prepare an empty Fenwick tree for converting availability-based indices to absolute indices.
@@ -35,7 +35,7 @@ if (instanceCount !== thisPermutation.instances.length || thisPermutation.permut
  for (let currentInstanceIndex = 0n; currentInstanceIndex < instanceCount; currentInstanceIndex++) {
 
   // Use mix-based logic to extract the current instances's availability-based subject index.
-  const permutationFactorOfCurrentInstanceIndex = thisPermutation.getPermutationFactor(instanceCount, currentInstanceIndex)
+  const permutationFactorOfCurrentInstanceIndex = thisPermutation.findPermutationFactor(instanceCount, currentInstanceIndex)
   const lehmerCode = permutationRID / permutationFactorOfCurrentInstanceIndex
   permutationRID %= permutationFactorOfCurrentInstanceIndex
 

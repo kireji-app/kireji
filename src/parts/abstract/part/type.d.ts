@@ -1,6 +1,5 @@
 declare interface IPart<TOwner, TSubpart>
- extends Iterable<TSubpart>,
- ISubject {
+ extends Iterable<TSubpart> {
 
  // Components.
  [Symbol.iterator](): IterableIterator<TSubpart>
@@ -8,8 +7,6 @@ declare interface IPart<TOwner, TSubpart>
  readonly "abstractDescription": string
  /** A special title of an abstract part which is not propagated to its instance parts. */
  readonly "abstractTitle": string
- /** A JavaScript snippet used to automate the declaration of common constants for all actions and getters which refer to it in the part. */
- readonly "constants.js"?: string
  /** An optional short description of the part. */
  readonly "description"?: string
  /** An decorative title that uses unicode bold and mathematical characters to render the part's host name. */
@@ -21,10 +18,10 @@ declare interface IPart<TOwner, TSubpart>
  /** Whether or not the part is connected to the view root for the purpose of view action propagation. If false, the part should be ignored from view actions but should retain all other functionality including being able to be enabled, contributing to cardinality, and having RID changes propagate. */
  readonly "isOpen": boolean
  /** The subdomain name used to identify the part in its parent domain. */
- readonly "key": string
+ readonly "subdomain": string
  /** The number of subparts the part has. */
  readonly "length": number
- /** A getter that generates a JSON-compatible model value from the state of the part and its subparts. */
+ /** When read, generates a JSON-compatible model value from the state of the part and its subparts. When written, sets the part's RID to match the given model. */
  readonly "model": any
  /** The raw JSON string used to construct the object at `thisPart.manifest`. */
  readonly "part.json": string
@@ -34,6 +31,8 @@ declare interface IPart<TOwner, TSubpart>
  readonly "runtimeReference": string
  /** An optional display name for the part. */
  readonly "title"?: string
+ /** The component definition object representing the part as one of its parent's components. If the part is the ecosystem itself, this component is a special component that has no owner. */
+ readonly component: IPartComponentDefinition<TOwner>
  /** Generates the attribute string that sets up an onpointerdown listener that calls `part[ACTION_NAME](event,this,...ARGS)`. Typically, use `pointer.handle({ ... })` within that action to react to manage complex events drag-and-drop, clicks, double clicks, etc. @remarks This approach will always use the pointer events (not click, touch or mouse events). Use `clickAttr` instead of `pointAttr` to create a traditional click event handler. */
  readonly pointAttr(ACTION_NAME: string = "point", ...ARGS: any[])
  /** Generates the attribute string that sets up an onclick listener that calls `part[ACTION_NAME](event,this,...ARGS)`. Using `pointAttr` with `pointer.handle({ ... })` is the preferred action of reacting to clicks but this event can be used for special cases like requesting a pointerlock, where the browser requires a proper click event. */
@@ -71,25 +70,23 @@ declare interface IPart<TOwner, TSubpart>
  readonly placeholderImage(IMAGE_NAME: string): string
  /** A css variable representing the absolute css name of the given image, traversing the prototype chain if necessary. */
  readonly cssVariableOfImage(IMAGE_NAME: string): string
- /** Performs `thisPart.modelToRID()` on MODEL and then performs `thisPart.setRID()` on the resulting RID. */
- readonly setModel(MODEL: any, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false)
- /** Sets the RID on the part to match the landing model (or RID 0n, if the part is not mentioned in the landing model). */
- readonly resetModel(MODEL: any, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false)
+ /** Performs `thisPart.modelToRID()` on MODEL and then performs `thisPart.setRID()` on the resulting RID. Returns true if the part's RID changed. */
+ readonly setModel(MODEL: any, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): boolean
+ /** Sets the RID on the part to match the landing model (or RID 0n, if the part is not mentioned in the landing model). Returns true if the part's RID changed. */
+ readonly resetModel(MODEL: any, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): boolean
  /** Returns the part's default model if defined in the landing model. Otherwise, returns the model corresponding to RID 0n. */
  readonly defaultModel: any
  /** Sets the part's RID, propagating it leafward and rootward and updating all views.
   * 
-  * If DELTA is true, RID_IN is added to the part's current RID.
-  * 
   * If SKIP_RUNTIME_STATE_DISTRIBUTION is true, the distribution flow will skip setting certain properties. It is assumed that these properties are being managed elsewhere. This is useful when a part's runtime state precision is greater than it's cardinality ("lossy" parts). */
- readonly setRID(RID_IN: bigint, DELTA: boolean = false, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): void
+ readonly setRID(RID_IN: bigint, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean = false): void
  /** Recomputes and then updates the part's RID in response to a change in the the given subpart's RID.
   * 
   * If the part has a parent, it calls collectRID on that parent, passing the signal rootward.
   * 
   * If DEPTH is a number greater than 0, the signal only propagates that many times (including the part itself). */
  readonly collectRID(SUBPARTS: TSubpart[], DEPTH: number): void
- /** Updates the part's RID to RID_IN and then recomputes all subpart RIDs to match.
+ /** Updates the part's RID to `RID_IN` and then recomputes all subpart RIDs to match.
   * 
   * For any active subparts, it calls distributeRID on them, passing the signal leafward.
   * 
@@ -121,19 +118,26 @@ declare interface IPart<TOwner, TSubpart>
  readonly distributeUpdateView(): void
  /** If the part was enabled, calls distributeRemoveView on any subparts that were also enabled, passing the signal leafward. Then, if the part is no longer enabled, calls removeView on itself.*/
  readonly distributeRemoveView(): void
- /** Searches the part prototype chain starting at the calling part and working towards the type root to find and return the nearest part which owns the given property. Returns null if the given property does not exist anywhere in the chain. */
- readonly resolveOwnerOfManifest(PROPERTY_KEY: string): IPartAny | null
- /** Returns a part whose host was provided as a (potentially relative) host name using the given property key in the part's manifest. This action uses the nearest part on which the manifest key is actually defined as the base for resolving any relative host name. Returns null if the given property does not exist anywhere in the chain. */
- readonly resolvePartFromManifest(PROPERTY_KEY: string): IPartAny | null
- /** Generates a returns a MathML string that depicts the cardinality equation of the platform. @param DEPTH the number of levels deep to expand the terms of the equation (up to Infinity) @param AS_EQUATION when true, begins the expression with something like `<math><msub><mi>k</mi><mi>part key</mi></msub><mo>=</mo>...` @param PARENTHESIZE whether or not to add parenthesis around the expression (useful when it will be nested in a larger one) (they will only be added if the resulting expression is not a single term). */
+ /** Generates a returns a MathML string that depicts the cardinality equation of the platform. @param DEPTH the number of levels deep to expand the terms of the equation (up to Infinity) @param AS_EQUATION when true, begins the expression with something like `<math><msub><mi>k</mi><mi>part subdomain</mi></msub><mo>=</mo>...` @param PARENTHESIZE whether or not to add parenthesis around the expression (useful when it will be nested in a larger one) (they will only be added if the resulting expression is not a single term). */
  readonly mathML(DEPTH: number = 0, EQUATION_TYPE: string = "none", LABELS: boolean = false, PARENTHESIZE: boolean = false, WRAP_IN_MATH_TAG: boolean = true): string
  /** Returns an array of string terms and operators which, when joined, depict the part's cardinality collecting arithmetic. */
  readonly subpartMathML(DEPTH: number, LABELS: boolean): string[]
  /** Counts the number of type inheritors the part has while sorting each inheritor by its own inheritor count. */
  readonly countAndSortInheritors(): number
- /** Scans prototype chain (including the part itself) looking for *own* actions with the given key. Each owned prototype action is called in sequence on the part itself (not the prototype that owns the action, if the action is owned by a prototype). If `FROM_ROOT` is true, the calls will start at the prototype root and work their way to the part. Otherwise, they will start with the part and work their way to the prototype root. If LOG_BEFORE_EACH is true, ACTION_KEY and the action owner's host are logged before each call. */
+ /** Scans prototype chain (including the part itself) looking for *own* actions with the given property key. Each owned prototype action is called in sequence on the part itself (not the prototype that owns the action, if the action is owned by a prototype). If `FROM_ROOT` is true, the calls will start at the prototype root and work their way to the part. Otherwise, they will start with the part and work their way to the prototype root. If LOG_BEFORE_EACH is true, ACTION_KEY and the action owner's host are logged before each call. */
  readonly callAlongChain(ACTION_KEY: string, FROM_ROOT: boolean = false, LOG_BEFORE_EACH: boolean = false): any
-
+ /** Adds `1n` (or `RID_IN`, if given) to the part's RID as long as the result is less than its maximum RID (or less than the minimum RID (`0n`) if `RID_IN` is negative). Otherwise, ensures the part is at its maximum RID (or at `0n`, if `RID_IN` is negative). Return true if the part's RID changed. */
+ readonly incrementRID(RID_IN: bigint = 1n, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean): boolean
+ /** Sets the RID of the part to `0n`, if it isn't already there. Otherwise, does nothing. Returns true if the part's RID changed. */
+ readonly clearRID(SKIP_RUNTIME_STATE_DISTRIBUTION: boolean): boolean
+ /** Adds `1n` (or `RID_IN`, if given) to the part's RID as long as the result is less than its maximum RID (or less than the minimum RID (`0n`) if `RID_IN` is negative). Otherwise, wraps any remaining RID back to `0n` (or back to its maximum, if `RID_IN` is negative). Returns true if the part's RID changed. */
+ readonly toggleRID(RID_IN: bigint = 1n, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean): boolean
+ /** Randomizes the RID of the part. Because the new RID is completely random, there is a chance that it will be the same as the old RID. */
+ readonly scrambleRID(): boolean
+ /** If the part doesn't have the given RID, sets it immediately. Otherwise, does nothing. Returns true if the part's RID changed. */
+ readonly ensureRID(RID_IN: bigint, SKIP_RUNTIME_STATE_DISTRIBUTION: boolean): boolean
+ /** Ensures that the part has its maximum possible RID (equal to one less than its cardinality). */
+ readonly fillRID(SKIP_RUNTIME_STATE_DISTRIBUTION: boolean): boolean
  // Properties.
  /** The parent part.
   * 
@@ -157,14 +161,10 @@ declare interface IPart<TOwner, TSubpart>
  readonly inheritors: IPartAny[]
  /** Whether or not the part has an RID greater than `-1n`. */
  readonly enabled: boolean
- /** The list of static asset names for the part. */
- readonly filenames: string[]
  /** The domain name used to identify the part. */
  readonly host: string
  /** A map of the component configurations that were used to add components to the part during hydration. */
- readonly components: ComponentDefinitionMap
- /** The source file object that compiles to become the property descriptor map for the part's components. */
- readonly sourceFile: SourceMappedFile
+ readonly components: IComponentDefinitionMap<this>
  /** If true, the part is a concrete part (called an instance). Only instances participate in the routing function, the running of own build actions, and the view event system. If false, the part is abstract. Only abstract parts can be extended to create other parts. The child part of an abstract part is always abstract. */
  readonly isInstance: boolean
  readonly kind: "part"
@@ -190,7 +190,7 @@ declare interface IPart<TOwner, TSubpart>
  readonly previousRID: bigint
  /** The part's prototype part. @remarks The part `part.abstract.parts` does not have a prototype part. */
  readonly prototype?: IPartAny
- /** The current route identifier (RID) of the part, expressed as a bigint index into the virtual array of all of its valid states. */
+ /** The current route identifier (RID) of the part, expressed as a bigint index into the virtual array of all of its valid states. When set, calls `thisPart.setRID(value)`*/
  readonly rid: bigint
  /** Whether or not the part has a running task */
  readonly running: boolean
@@ -203,16 +203,18 @@ declare interface IPart<TOwner, TSubpart>
 }
 
 declare interface IPartManifest {
- /** Whether or not the part should be considered a subpart of its parent part (abstract = false) or an uninstanceable prototype for other parts (abstract = true). */
- readonly abstract?: boolean
- /** The list of actions that the part adds. The prototype of the actions object is set to the part's prototype's manifest actions object. If no object is defined in a manifest, the empty object will be created automatically. */
- readonly actions?: Record<string, string[]>
- /** The relative or absolute host name of the part that this part inherits from. The default value is `part`. */
- readonly extends?: string
- /** An optional string array of subpart keys representing the explicit order that the subparts should take in the part's subpart array. This affects how parts are iterated over and how they are integrated into the hash function. */
- readonly order?: string[]
  /** An optional string that uniquely represents the part in the global namespace. */
  readonly name?: string
+ /** An optional string array of subpart subdomains representing the explicit order that the subparts should take in the part's subpart array. This affects how parts are iterated over and how they are integrated into the hash function. */
+ readonly order?: IPartAny[]
+ /** The map of accessors and actions to their argument arrays. Action entries are only needed if the function takes arguments. The prototype of the actions object is set to the part's prototype's manifest actions object. If no object is defined in a manifest, the empty object will be created automatically. */
+ readonly actions?: Record<string, string[]>
+ /** Whether or not the part should be considered a subpart of its parent part (abstract = false) or an uninstanceable prototype for other parts (abstract = true). */
+ readonly abstract?: boolean
+ /** The relative or absolute host name of the part that this part inherits from. The default value is `part`. */
+ readonly prototype?: IPartAny
+ /** The optional list of keys that the part's type reserves for its internal purposes. This is used for error checking at build time. */
+ readonly reservedKeys?: string[]
 }
 
 declare type IPartAny =
@@ -233,14 +235,8 @@ declare interface IWebView {
 declare const thisPart: IPartAny
 declare const Base = Abstract.part
 type Base = T
-/** The string key used to find the component object describing the currently running action. */
-declare const componentKey: string
-/** The prototype part action which the currently running action overrides (if one is defined). */
-declare function base(...args): any
-/** The current function, so that it can be called again from within itself. */
-declare function recurse(...args): any
 /** Sets the current ecosystem RID and host app as the undo point (the state the back button will return to). */
-declare function setUndoPoint(): void
+declare function addUndoPoint(): void
 /** The current incoming RID argument. @remarks Available within distributeRID, setRID, updateRID and modelFromRID actions only. */
 declare const RID_IN: bigint
 /** The part on which an event occurred. @remarks Where available as an argument passed to a part listener callback. */

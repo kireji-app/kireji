@@ -38,10 +38,10 @@ declare interface IMath
 }
 
 declare interface LSBCache {
- get(key: typeof Number): number[]
- get(key: typeof BigInt): bigint[]
- set(key: typeof Number, value: number[]): this
- set(key: typeof BigInt, value: bigint[]): this
+ get(T: typeof Number): number[]
+ get(T: typeof BigInt): bigint[]
+ set(T: typeof Number, value: number[]): this
+ set(T: typeof BigInt, value: bigint[]): this
 }
 
 declare interface IFenwickTree<T = number | bigint> {

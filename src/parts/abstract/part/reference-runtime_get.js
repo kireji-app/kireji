@@ -1,0 +1,1 @@
+return thisPart[".."].runtimeReference + (thisPart.subdomain.includes("-") || !isNaN(thisPart.subdomain[0]) ? `['${thisPart.subdomain}']` : "." + thisPart.subdomain)

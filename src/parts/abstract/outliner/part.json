@@ -1,6 +1,6 @@
 {
  "abstract": true,
- "extends": "mix",
+ "prototype": "mix.~",
  "actions": {
   "itemHTML-recursive": [
    "BITMASK_NODE",
@@ -19,9 +19,6 @@
    "POINTER_EVENT",
    "TARGET_ELEMENT",
    "BITMASK_NODE_INDEX"
-  ],
-  "label-get": [
-   "BITMASK_NODE"
   ]
  }
 }

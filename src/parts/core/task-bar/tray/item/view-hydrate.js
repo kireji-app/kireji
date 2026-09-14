@@ -1,1 +1,1 @@
-thisTrayItem.element = Q(`#${thisTrayItem.key}-tray-item`)
+thisTrayItem.element = Q(`#${thisTrayItem.subdomain}-tray-item`)

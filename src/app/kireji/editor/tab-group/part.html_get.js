@@ -1,0 +1,1 @@
+return `<section id=tab-group>${KirejiTabGroup.openTabs.map(({ component, payload }, tabIndex) => KirejiTabGroup.renderTabHTML(component, payload, tabIndex)).join("")}</section>`

@@ -1,1 +1,0 @@
-return `<button ${thisTrayItem.pointAttr()}${thisTrayItem.manifest.debug ? ` class="debug"` : ""} title="${thisTrayItem.tooltip}" id=${thisTrayItem.key}-tray-item>${thisTrayItem["button.html"]}</button>`

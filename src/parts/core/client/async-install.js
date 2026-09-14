@@ -3,19 +3,19 @@ await Promise.all([
  OfflineServer.takeControlAsync()
 ])
 
-if (_.command === "debug") {
+if (config.debug) {
 
  // To debug FOUC.
- if (_.haltHydration === "enabled") {
+ if (config.haltHydration) {
   warn('Intentionally blocked hydration.')
   return
  }
 
  // To simulate slow loading time.
- if (+_.hangHydration > 0) {
-  warn(`Intentionally hanging the main thread for ${_.hangHydration} milliseconds.`)
+ if (config.hangHydration > 0) {
+  warn(`Intentionally hanging the main thread for ${config.hangHydration} milliseconds.`)
   const start = _.now
-  while (_.hangHydration - (_.now - start) > 0)
+  while (config.hangHydration - (_.now - start) > 0)
    Math.sin(Math.random())
  }
 }
@@ -33,8 +33,8 @@ logScope(1, "Finalizing Hydration", log => {
     && pointerEvent.clientY >= boundingClientRect.top
     && pointerEvent.clientY <= boundingClientRect.bottom
   },
-  setUndoPoint() {
-   AddressBar.setUndoPoint()
+  addUndoPoint() {
+   AddressBar.addUndoPoint()
   }
  })
 

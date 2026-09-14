@@ -23,8 +23,7 @@ Pointer.handle({
   } else if (!["context", "shift"].includes(HotKeys.combo))
    mask = 0n
 
-  if (DesktopIcons.rid !== mask)
-   DesktopIcons.setRID(mask)
+  DesktopIcons.ensureRID(mask)
 
   if (isOnContainer) {
    this.dragBox ??= Desktop.container.appendChild(document.createElement("div"))
@@ -48,8 +47,7 @@ Pointer.handle({
     mask = intersectionMask
    }
 
-   if (DesktopIcons.rid !== mask)
-    DesktopIcons.setRID(mask)
+   DesktopIcons.ensureRID(mask)
   }
  },
  reset() {
@@ -67,10 +65,10 @@ Pointer.handle({
   if (TARGET_ELEMENT === Desktop.container || ["shift", "alt", "context"].includes(HotKeys.combo))
    return
 
-  DesktopIcons.setRID(0n)
+  DesktopIcons.rid = 0n
 
   const iconNode = DesktopIcons.maskedNodeList[Number(TARGET_ELEMENT.getAttribute("data-index"))]
-  const targetLocation = (_.command === "debug" ? `http://${iconNode.subject.host}.localhost:${_.port}` : `https://${iconNode.subject.host}`) + RID.toPath(_.rid)
+  const targetLocation = (config.debug ? `http://${iconNode.subject.host}.localhost:${config.port}` : `https://${iconNode.subject.host}`) + RID.toPath(_.rid)
   location = targetLocation
  },
  getIntersectionMask() {

@@ -19,7 +19,7 @@ if (PATHNAME === "/") {
  const parts = PATHNAME.split("/").slice(1)
 
  if (parts[0] !== "issues" || !parts[1] || parts.length !== 2 || isNaN(parts[1]) || !(parts[1] in KirejiIssueModal))
-  throw error("Unknown Canonical Path: " + PATHNAME)
+  throw __error("Unknown Canonical Path: " + PATHNAME)
 
  model.app.kireji["issue-tracker"]["active-overlay"] = {
   ["issue-modal"]: parts[1]

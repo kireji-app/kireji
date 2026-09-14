@@ -5,6 +5,6 @@ const model = []
 
 for (const node of thisBitmask.maskedNodeList)
  if (((1n << BigInt(node.maskIndex)) & RID_IN) > 0n)
-  model.push(thisBitmask.getModelFromNode(node))
+  model.push(thisBitmask.nodeToModel(node))
 
 return model

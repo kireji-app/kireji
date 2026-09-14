@@ -1,6 +1,6 @@
 {
  "name": "Debug",
- "extends": "match",
+ "prototype": "match.~",
  "actions": {
   "point": [
    "POINTER_EVENT",

@@ -1,15 +1,15 @@
 {
  "abstract": true,
- "extends": "app",
+ "prototype": "app.~",
  "actions": {
-  "CSS-get-error": [
+  "errorCSS-generate": [
    "MESSAGE"
   ],
-  "HTML-get-error": [
+  "errorHTML-generate": [
    "STATUS",
    "MESSAGE"
   ],
-  "response-get-error": [
+  "errorResponse-generate": [
    "ERROR_STRING",
    "REQUEST_HOST"
   ]

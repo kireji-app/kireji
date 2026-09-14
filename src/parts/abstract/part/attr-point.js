@@ -1,1 +1,1 @@
-return `onpointerdown="${thisPart.runtimeReference}.${ACTION_NAME}(event,this${ARGS ? "," + ARGS.join(",") : ""})"`
+return `onpointerdown="${HTML.sanitizeAttr(`${thisPart.runtimeReference}.${ACTION_NAME}(event,this,...${serialize(ARGS)})`)}"`

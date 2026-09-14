@@ -1,6 +1,6 @@
 {
  "name": "DesktopIcons",
- "extends": "bitmask",
+ "prototype": "bitmask.~",
  "actions": {
   "point": [
    "POINTER_EVENT",

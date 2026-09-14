@@ -1,4 +1,4 @@
 {
- "extends": "bitmask",
+ "prototype": "bitmask.~",
  "ignoreLeaves": true
 }

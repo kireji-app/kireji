@@ -1,6 +1,6 @@
 {
  "name": "Client",
- "extends": "facet",
+ "prototype": "facet.~",
  "actions": {
   "loop-request": [
    "REQUEST_TIME"

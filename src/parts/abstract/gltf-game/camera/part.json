@@ -1,5 +1,5 @@
 {
- "extends": "mix",
+ "prototype": "mix.~",
  "fov": 50,
  "near": 1,
  "far": 10000,

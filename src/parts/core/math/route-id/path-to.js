@@ -1,1 +1,1 @@
-return `/${_.version}/${RID.toHash(INPUT_RID)}/`
+return `${_.scope}${RID.toHash(INPUT_RID)}/`

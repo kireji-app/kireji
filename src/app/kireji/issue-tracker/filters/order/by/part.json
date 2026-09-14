@@ -1,6 +1,6 @@
 {
  "name": "KirejiIssueFiltersOrderBy",
- "extends": "match",
+ "prototype": "match.~",
  "order": [
   "title",
   "priority",

@@ -12,6 +12,9 @@
   ],
   "uint32BE": [
    "N"
+  ],
+  "utf8ToBase64": [
+   "UTF_8"
   ]
  }
 }

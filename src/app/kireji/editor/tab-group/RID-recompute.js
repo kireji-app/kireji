@@ -1,8 +1,8 @@
-setUndoPoint()
+addUndoPoint()
 
 if (RECOMPUTE_OPEN_TABS) {
- KirejiTabGroup.permutationRID = KirejiTabGroup.getPermutationRID(KirejiTabGroup.openTabs)
- KirejiTabGroup.payloadRID = KirejiTabGroup.getPayloadRID(KirejiTabGroup.openTabs)
+ KirejiTabGroup.cachedPermutationRID = KirejiTabGroup.permutationToRID(KirejiTabGroup.openTabs)
+ KirejiTabGroup.payloadRID = KirejiTabGroup.payloadToRID(KirejiTabGroup.openTabs)
 }
 
 const
@@ -17,7 +17,7 @@ const
     + activeTabRID
    )
    * KirejiTabGroup.permutationSizes[numberOfTabsOpen]
-   + KirejiTabGroup.permutationRID
+   + KirejiTabGroup.cachedPermutationRID
   )
   * KirejiTabGroup.payloadSizes[numberOfTabsOpen]
   + KirejiTabGroup.payloadRID
@@ -25,7 +25,7 @@ const
 if (KirejiTabGroup.rid !== summarizedRID) {
  const isChangingActiveTab = KirejiTabGroup.viewedActiveTab !== KirejiTabGroup.activeTab
  KirejiTabGroup.detachListeners()
- KirejiTabGroup.setRID(summarizedRID)
+ KirejiTabGroup.rid = summarizedRID
  if (isChangingActiveTab) {
   KirejiEditor.scroller.scrollToTop()
   KirejiSidebar.frameActiveTab()

@@ -1,5 +1,5 @@
 if (!thisFacet.environments)
- throw error(`missing environments array`)
+ throw __error(`missing environments array`)
 
 const environments = thisFacet.environments.split("\n")
 

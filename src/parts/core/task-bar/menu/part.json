@@ -1,6 +1,6 @@
 {
  "name": "Menu",
- "extends": "match",
+ "prototype": "match.~",
  "actions": {
   "point": [
    "POINTER_EVENT",

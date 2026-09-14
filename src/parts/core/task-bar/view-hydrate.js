@@ -4,8 +4,10 @@ Client.promise.then(() => {
 
  if (Menu.arm !== Menu.closed)
   Q("task-bar>button.menu").focus()
- else
-  Q("title-bar")?.focus()
+ else {
+  if (!_.openTask.overrideFocus)
+   Q("title-bar")?.focus()
+ }
 
  document.addEventListener('pointerdown', pointerEvent => {
   if (Menu.arm !== Menu.closed && !inRect(pointerEvent, Menu.element.getBoundingClientRect())) {
@@ -15,7 +17,7 @@ Client.promise.then(() => {
     pointerEvent.preventDefault()
    }
 
-   Menu.setModel("closed")
+   Menu.arm = Menu.closed
   }
  }, { capture: true })
 })

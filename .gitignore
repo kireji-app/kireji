@@ -4,6 +4,9 @@
 ## Don't track IDE configuration.
 .vscode/
 
+## Don't track dev dependencies.
+node_modules/
+
 ## Don't track OS-generated files.
 **/Icon
 **/.DS_Store

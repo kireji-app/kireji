@@ -2,15 +2,15 @@ const nodesToOpen = new Set(thisFolderMask.selectedNodes)
 
 for (const alreadyOpenView of document.querySelectorAll(`#${thisFolderMask[".."].id} details[open]>summary`)) {
  const partIndex = alreadyOpenView.getAttribute("data-index")
- const subjectPart = allParts[partIndex]
+ const partComponent = allParts[partIndex]
 
- if (!subjectPart)
-  throw error(`can't find part with index ${partIndex}`)
+ if (!partComponent)
+  throw __error(`can't find part with component index ${partIndex}`)
 
- const folderNode = thisFolderMask.nodesBySubject.get(subjectPart)
+ const folderNode = thisFolderMask.nodesBySubject.get(partComponent)
 
  if (!folderNode || folderNode.maskIndex === -1)
-  throw error(`part ${subjectPart.host} is open but it is not a managed folder`)
+  throw __error(`part component ${partComponent.value.host} is open but it is not a managed folder`)
 
  if (nodesToOpen.has(folderNode))
   nodesToOpen.delete(folderNode)

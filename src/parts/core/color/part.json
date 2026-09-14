@@ -1,6 +1,6 @@
 {
  "name": "Color",
- "extends": "match",
+ "prototype": "match.~",
  "actions": {
   "hex-blend": [
    "COLOR_A",

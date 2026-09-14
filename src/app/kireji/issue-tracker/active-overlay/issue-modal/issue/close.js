@@ -1,6 +1,6 @@
 Pointer.handle({
  click() {
-  KirejiIssuesActiveOverlay.setModel("command-palette")
+  KirejiIssuesActiveOverlay.arm = KirejiIssueCommandPalette
  },
  POINTER_EVENT,
  TARGET_ELEMENT

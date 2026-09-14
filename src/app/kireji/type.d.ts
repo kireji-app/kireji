@@ -9,7 +9,7 @@ declare interface IKirejiApp
  readonly issueTracker: IKirejiIssueTrackerApp
 
  // Components.
- readonly renderComponentHTML(COMPONENT_OWNER: IPartAny, COMPONENT_KEY: string): string
+ readonly renderComponentHTML(COMPONENT_OWNER: IPartAny, COMPONENT_NAME: string): string
 }
 
 declare const KirejiApp: IKirejiApp

@@ -33,7 +33,7 @@ Pointer.handle({
     thisOutliner.folderMask.selectedNodes.add(triggerNode)
   }
 
-  thisOutliner.folderMask.setRID(closing ? ~toggleMask & thisOutliner.folderMask.rid : toggleMask | thisOutliner.folderMask.rid)
+  thisOutliner.folderMask.rid = closing ? ~toggleMask & thisOutliner.folderMask.rid : toggleMask | thisOutliner.folderMask.rid
  },
  POINTER_EVENT,
  TARGET_ELEMENT,

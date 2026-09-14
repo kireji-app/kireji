@@ -1,6 +1,6 @@
 {
  "name": "KirejiIssueFilters",
- "extends": "mix",
+ "prototype": "mix.~",
  "actions": {
   "apply": [
    "ISSUES"

@@ -1,0 +1,1 @@
+return KirejiToolBar.arm.subdomain === thisOutliner.subdomain && KirejiSidebar.open.model && thisPart[".."].isOpen

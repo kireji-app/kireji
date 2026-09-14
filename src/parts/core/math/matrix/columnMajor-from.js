@@ -5,7 +5,7 @@ if (typeof DATA === "number")
 else if (DATA instanceof Float32Array || Array.isArray(DATA))
  a = DATA
 else
- throw error('unsupported argument type')
+ throw __error('unsupported argument type')
 
 return Matrix[4](
  a[0], a[4], a[8], a[12],

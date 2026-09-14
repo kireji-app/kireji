@@ -1,0 +1,1 @@
+return environment === "offline-server" ? ` href="${_.scope}pwa.json"` : ""

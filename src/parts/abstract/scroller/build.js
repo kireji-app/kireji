@@ -6,6 +6,6 @@ define(thisScroller, {
  observer: { value: null, writable: true },
  scrollBar: { value: null, writable: true },
  thumb: { value: null, writable: true },
- skipDOMUpdate: { value: false, writable: true },
- skipRIDUpdate: { value: false, writable: true }
+ isSettingRIDFromScrollPosition: { value: false, writable: true },
+ isSettingScrollPositionFromRID: { value: false, writable: true }
 })

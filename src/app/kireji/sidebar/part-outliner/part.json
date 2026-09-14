@@ -1,4 +1,4 @@
 {
  "abstract": true,
- "extends": "outliner"
+ "prototype": "outliner.~"
 }

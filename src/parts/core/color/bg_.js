@@ -1,1 +1,0 @@
-return _.openTask[`theme-${Color.isLight ? "light" : "dark"}-bg`]
