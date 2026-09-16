@@ -1,9 +1,10 @@
 {
  "prototype": "mix.~",
+ "far": null,
  "fov": 50,
  "near": 1,
- "far": null,
  "scope": 3,
- "pixelRatio": 1,
- "height": 67
+ "height": 67,
+ "enableMSAA": true,
+ "pixelRatio": 1
 }

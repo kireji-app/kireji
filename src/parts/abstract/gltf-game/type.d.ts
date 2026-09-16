@@ -52,6 +52,8 @@ declare interface IGLTFGame<TOwner>
  readonly renderPassDefinitions: GPURenderPassDefinition[]
  /** The sound that plays when the player uses the action button with no interactive object in focus. */
  readonly disabledSound?: SoundWave
+ readonly depthTexture?: GPUTexture
+ readonly msaaColorTexture?: GPUTexture
 }
 
 declare interface IGLTFGameManifest

@@ -1,30 +1,26 @@
 // Submit render pass(es) to GPU.
 const { width, height } = thisGLTFGame.onscreenContext.canvas
 const encoder = Graphics.device.createCommandEncoder()
+
 const pass = encoder.beginRenderPass({
  colorAttachments: [{
-  view: thisGLTFGame.offscreenContext.getCurrentTexture().createView(),
+  view: thisGLTFGame.msaaColorTexture.createView(),
+  resolveTarget: thisGLTFGame.offscreenContext.getCurrentTexture().createView(),
   clearValue: { r: 0, g: 0, b: 0, a: 0 },
   loadOp: 'clear',
   storeOp: 'store'
  }],
  depthStencilAttachment: {
-  view: Graphics.device.createTexture({
-   size: [width, height, 1],
-   dimension: '2d',
-   format: 'depth32float',
-   usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC
-  }).createView(),
+  view: thisGLTFGame.depthTexture.createView(),
   depthClearValue: 0,
   depthLoadOp: 'clear',
-  depthStoreOp: 'store',
-  // stencilClearValue: 0,
-  // stencilLoadOp: 'clear',
-  // stencilStoreOp: 'store'
+  depthStoreOp: 'store'
  }
 })
+
 pass.setViewport(0, 0, width, height, 0, 1)
 pass.setScissorRect(0, 0, width, height)
+
 for (const renderPassDefinition of thisGLTFGame.renderPassDefinitions) {
  pass.setPipeline(renderPassDefinition.pipeline)
  pass.setBindGroup(0, renderPassDefinition.bindGroup)
@@ -32,7 +28,9 @@ for (const renderPassDefinition of thisGLTFGame.renderPassDefinitions) {
  renderPassDefinition.vertexBuffers.forEach((buffer, index) => pass.setVertexBuffer(index, buffer))
  pass.drawIndexed(renderPassDefinition.indexCount, renderPassDefinition.instanceCount)
 }
+
 pass.end()
+
 Graphics.device.queue.submit([encoder.finish()])
 
 // Draw to canvas.

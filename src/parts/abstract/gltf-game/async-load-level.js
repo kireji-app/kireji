@@ -128,7 +128,7 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
     entryPoint: 'f',
     targets: [{
      format: "bgra8unorm",
-     blen: {
+     blend: {
       color: {
        operation: 'add',
        srcFactor: 'one',
@@ -155,6 +155,9 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
      5: "triangle-strip",
      get 6() { throw "TRIANGLE-FAN not supported by WebGPU" },
     }[primitive.mode ?? 4]
+   },
+   multisample: {
+    count: thisGLTFGame.camera.manifest.enableMSAA ? 4 : 1
    },
    depthStencil: {
     depthWriteEnabled: true,

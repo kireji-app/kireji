@@ -21,14 +21,18 @@ declare interface IAngle<TOwner>
 
 declare interface IGLTFGameCameraManifest
  extends IPartManifest {
- readonly fov: number
- readonly near: number
- /** The furthest distance that will be rendered before clipping occurs. If this is left undefined, the far distance will be infinite. */
+ /** The furthest distance that will be rendered before clipping occurs. If this is `null`, the far distance will be infinite. */
  readonly far?: number
- readonly scope: number
- readonly pixelRatio: number
+ /** The field of view of the camera lens. */
+ readonly fov: number
+ /** The nearest distance that will be rendered before clipping occurs. */
+ readonly near: number
  /** The height of the camera lens from the ground. */
  readonly height: number
+ /** Whether or not to enable 4x oversampling to support anti-aliasing. */
+ readonly enableMSAA: boolean
+ /** The width of one rendered camera pixel in HTML canvas pixels. */
+ readonly pixelRatio: number
 }
 
 declare const thisGLTFGameCamera: IGLTFGameCamera

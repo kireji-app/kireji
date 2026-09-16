@@ -5,3 +5,20 @@ const newCanvasHeight = Math.ceil(canvasRect.height / thisGLTFGame.camera.manife
 
 thisGLTFGame.onscreenContext.canvas.width = thisGLTFGame.offscreenContext.canvas.width = newCanvasWidth
 thisGLTFGame.onscreenContext.canvas.height = thisGLTFGame.offscreenContext.canvas.height = newCanvasHeight
+
+thisGLTFGame.depthTexture?.destroy()
+thisGLTFGame.depthTexture = Graphics.device.createTexture({
+ size: [newCanvasWidth, newCanvasHeight, 1],
+ usage: GPUTextureUsage.RENDER_ATTACHMENT,
+ format: 'depth32float',
+ dimension: '2d',
+ sampleCount: thisGLTFGame.camera.manifest.enableMSAA ? 4 : 1
+})
+
+thisGLTFGame.msaaColorTexture?.destroy()
+thisGLTFGame.msaaColorTexture = Graphics.device.createTexture({
+ size: [newCanvasWidth, newCanvasHeight],
+ usage: GPUTextureUsage.RENDER_ATTACHMENT,
+ format: 'bgra8unorm',
+ sampleCount: thisGLTFGame.camera.manifest.enableMSAA ? 4 : 1
+})
