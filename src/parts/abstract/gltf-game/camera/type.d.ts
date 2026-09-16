@@ -23,7 +23,8 @@ declare interface IGLTFGameCameraManifest
  extends IPartManifest {
  readonly fov: number
  readonly near: number
- readonly far: number
+ /** The furthest distance that will be rendered before clipping occurs. If this is left undefined, the far distance will be infinite. */
+ readonly far?: number
  readonly scope: number
  readonly pixelRatio: number
  /** The height of the camera lens from the ground. */

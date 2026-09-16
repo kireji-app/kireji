@@ -2,7 +2,7 @@
  "prototype": "mix.~",
  "fov": 50,
  "near": 1,
- "far": 10000,
+ "far": null,
  "scope": 3,
  "pixelRatio": 1,
  "height": 67

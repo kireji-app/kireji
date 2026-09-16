@@ -1,5 +1,7 @@
 const { points, tris } = thisWalkable.manifest
 
+// TODO: Make this a static?
+
 const data = { walkable: [[], []] }
 
 for (let index = 0; index < points.length; index += 2)

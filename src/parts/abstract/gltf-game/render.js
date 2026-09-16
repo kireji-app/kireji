@@ -15,10 +15,10 @@ const pass = encoder.beginRenderPass({
    format: 'depth32float',
    usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC
   }).createView(),
-  depthClearValue: 1,
+  depthClearValue: 0,
   depthLoadOp: 'clear',
   depthStoreOp: 'store',
-  stencilClearValue: 0,
+  // stencilClearValue: 0,
   // stencilLoadOp: 'clear',
   // stencilStoreOp: 'store'
  }

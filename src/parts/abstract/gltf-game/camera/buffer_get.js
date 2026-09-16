@@ -29,7 +29,7 @@ return new Float32Array([
   Matrix.rotationY(rotation.y * Math.PI / 180),
   Matrix.rotationX(rotation.x * Math.PI / 180),
   Matrix.rotationZ(rotation.z * Math.PI / 180),
-  Matrix.perspective(fov, canvasWidth / canvasHeight, near, far)
+  Matrix.perspective(fov, canvasWidth / canvasHeight, near, far ?? Infinity)
  ).data,
 
  // Time.

@@ -2,11 +2,6 @@ define(thisWalkable, {
  triTable: { value: [] },
  triIndex: { value: -1, writable: true },
  position: { value: Vector.xyz() },
- data: {
-  resolve() {
-   return thisWalkable.importData()
-  }
- },
  cardinality: {
   resolve() {
    let walkableCardinality = 0n
