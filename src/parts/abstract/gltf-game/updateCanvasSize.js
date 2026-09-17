@@ -18,7 +18,8 @@ thisGLTFGame.depthTexture = Graphics.device.createTexture({
 thisGLTFGame.msaaColorTexture?.destroy()
 thisGLTFGame.msaaColorTexture = Graphics.device.createTexture({
  size: [newCanvasWidth, newCanvasHeight],
- usage: GPUTextureUsage.RENDER_ATTACHMENT,
- format: 'bgra8unorm',
- sampleCount: thisGLTFGame.camera.manifest.enableMSAA ? 4 : 1
+ format: Graphics.canvasFormat,
+ viewFormats: [Graphics.canvasSrgbFormat],
+ sampleCount: thisGLTFGame.camera.manifest.enableMSAA ? 4 : 1,
+ usage: GPUTextureUsage.RENDER_ATTACHMENT
 })

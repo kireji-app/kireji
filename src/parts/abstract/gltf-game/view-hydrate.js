@@ -8,7 +8,8 @@ thisGLTFGame.offscreenContext = offscreenCanvas.getContext('webgpu')
 
 thisGLTFGame.offscreenContext.configure({
  device: Graphics.device,
- format: 'bgra8unorm',
+ format: Graphics.canvasFormat,
+ viewFormats: [Graphics.canvasSrgbFormat],
  usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
  alphaMode: 'premultiplied'
 })

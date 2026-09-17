@@ -5,6 +5,10 @@ const gltf = thisGLTFGame.levels.arm.gltf
 
 thisGLTFGame.renderPassDefinitions.length = 0
 
+const existingColors = new Map()
+const existingSamplers = new Map()
+const existingTextures = new Map()
+
 for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transformsMap) {
 
  const mesh = gltf.meshes[meshIndex]
@@ -21,7 +25,7 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
   const shaderBuffers = []
   let shaderLocation = 0
   for (const attribute in primitive.attributes) {
-   if (!(['POSITION'/*, 'NORMAL'*/, 'TEXCOORD_0'].includes(attribute))) continue
+   if (!(['POSITION'/*, 'NORMAL'*/, 'COLOR_0', 'TEXCOORD_0'].includes(attribute))) continue
    const accessor = gltf.accessors[primitive.attributes[attribute]]
    const buffer = Graphics.createBuffer(accessor.data)
    vertexBuffers.push(buffer)
@@ -34,34 +38,47 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
    shaderLocation++
   }
 
-  // START MATERIAL
   const material = primitive.material !== undefined ? gltf.materials?.[primitive.material] : undefined
-  const textureInfo = material?.pbrMetallicRoughness?.baseColorTexture
+  const pbr = material?.pbrMetallicRoughness ?? {}
+  const textureInfo = pbr.baseColorTexture
+  const baseColorFactor = pbr.baseColorFactor ?? [1, 1, 1, 1]
+  const gltfTexture = gltf.textures[textureInfo?.index]
+  const texture = await(async () => {
 
-  let gpuTexture
-  let gpuSampler
+   const key = textureInfo ? gltfTexture.source : baseColorFactor.map(v => v.toFixed(4)).join(',')
 
-  if (textureInfo != null) {
-   const texture = gltf.textures[textureInfo.index]
-   const sampler = gltf.samplers[texture.sampler]
-   const image = gltf.images[texture.source]
-   const blob = new Blob([image.data], { type: image.mimeType })
-   const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none' })
+   if (!existingTextures.has(key)) {
 
-   gpuTexture = Graphics.device.createTexture({
-    size: [bitmap.width, bitmap.height],
-    format: 'rgba8unorm',
-    usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT,
-   })
+    if (!textureInfo) {
+     const size = [1, 1]
+     const texture = Graphics.device.createTexture({
+      size,
+      format: 'rgba8unorm',
+      usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT,
+     })
+     Graphics.device.queue.writeTexture({ texture }, new Uint8Array(baseColorFactor.map(v => Math.round(v * 255))), { bytesPerRow: 4 }, size)
+     existingTextures.set(key, texture)
+     return texture
+    }
 
-   Graphics.device.queue.copyExternalImageToTexture(
-    { source: bitmap },
-    { texture: gpuTexture },
-    [bitmap.width, bitmap.height]
-   )
+    const image = gltf.images[gltfTexture.source]
+    const blob = new Blob([image.data], { type: image.mimeType })
+    const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none' })
+    const texture = Graphics.device.createTexture({
+     size: [bitmap.width, bitmap.height],
+     mipLevelCount: 1 + Math.floor(Math.log2(Math.max(bitmap.width, bitmap.height))),
+     format: 'rgba8unorm-srgb',
+     usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT,
+    })
+    Graphics.device.queue.copyExternalImageToTexture({ source: bitmap }, { texture }, [bitmap.width, bitmap.height])
+    bitmap.close()
+    existingTextures.set(gltfTexture.source, texture)
+    return texture
+   }
 
-   bitmap.close()
-
+   return existingTextures.get(key)
+  })()
+  const sampler = (() => {
    const FILTER_MAP = {
     9728: 'nearest',
     9729: 'linear',
@@ -70,51 +87,56 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
     9986: 'nearest',
     9987: 'linear',
    }
-
    const WRAP_MAP = {
     33071: 'clamp-to-edge',
     33648: 'mirror-repeat',
     10497: 'repeat',
    }
+   const MIPMAP_FILTER_MAP = {
+    9728: 'nearest',
+    9729: 'linear',
+    9984: 'linear',
+    9985: 'nearest',
+    9986: 'nearest',
+    9987: 'linear',
+   }
+   const gltfSampler = gltf.samplers[gltfTexture?.sampler]
+   const samplerConfig = {
+    magFilter: FILTER_MAP[gltfSampler?.magFilter] ?? 'linear',
+    minFilter: FILTER_MAP[gltfSampler?.minFilter] ?? 'linear',
+    addressModeU: WRAP_MAP[gltfSampler?.wrapS] ?? 'repeat',
+    addressModeV: WRAP_MAP[gltfSampler?.wrapT] ?? 'repeat'
+   }
+   const key = JSON.stringify(samplerConfig)
 
-   gpuSampler = Graphics.device.createSampler({
-    magFilter: FILTER_MAP[sampler?.magFilter] ?? 'nearest',
-    minFilter: FILTER_MAP[sampler?.minFilter] ?? 'nearest',
-    addressModeU: WRAP_MAP[sampler?.wrapS] ?? 'repeat',
-    addressModeV: WRAP_MAP[sampler?.wrapT] ?? 'repeat',
-    mipmapFilter: {
-     9728: 'nearest',
-     9729: 'linear',
-     9984: 'linear',
-     9985: 'nearest',
-     9986: 'nearest',
-     9987: 'linear',
-    }[sampler?.minFilter] ?? 'nearest',
-   })
+   if (existingSamplers.has(key))
+    return existingSamplers.get(key)
 
-  } else {
-   gpuTexture = Graphics.device.createTexture({
-    size: [1, 1],
-    format: 'rgba8unorm',
-    usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST,
-   })
-   Graphics.device.queue.writeTexture(
-    { texture: gpuTexture },
-    new Uint8Array([Math.floor(Math.random() * 128) + 127, , Math.floor(Math.random() * 128) + 127, 255]),
-    { bytesPerRow: 4 },
-    [1, 1]
-   )
-   gpuSampler = Graphics.device.createSampler({
-    magFilter: 'linear',
-    minFilter: 'linear',
-    addressModeU: 'repeat',
-    addressModeV: 'repeat',
-   })
-  }
+   const canMip = (gltfSampler?.minFilter ?? 9729) >= 9984
+   samplerConfig.mipmapFilter = MIPMAP_FILTER_MAP[gltfSampler?.minFilter] ?? 'nearest'
+   samplerConfig.maxAnisotropy = canMip && samplerConfig.magFilter === 'linear' && samplerConfig.minFilter === 'linear' && samplerConfig.mipmapFilter === 'linear' ? 16 : 1
+   samplerConfig.lodMaxClamp = canMip ? 32 : 0
+   const sampler = Graphics.device.createSampler(samplerConfig)
+   sampler.canMip = canMip
+   existingSamplers.set(key, sampler)
+   return sampler
 
-  // END MATERIAL
+  })()
 
-  const shaderCode = thisGLTFGame["unlit.wgsl"].replace('{$0}', shaderBuffers.join(','))
+  if (sampler.canMip)
+   thisGLTFGame.mip(texture)
+
+
+  const hasColor = 'COLOR_0' in primitive.attributes
+  const colorAccessor = hasColor ? gltf.accessors[primitive.attributes['COLOR_0']] : null
+  const colorIsVec3 = colorAccessor?.format === 'vec3<f32>'
+  const shaderCode = thisGLTFGame["unlit.wgsl"]
+   .replace('{$0}', shaderBuffers.join(','))
+   .replace('{$1}', hasColor ? '\n @location(1) color: vec3<f32>,' : '')
+   .replace('{$2}', !hasColor ? '' : colorIsVec3
+    ? '\n out.color = COLOR_0;'
+    : '\n out.color = COLOR_0.rgb;')
+   .replace('{$3}', hasColor ? 'color.rgb * in.color' : 'color.rgb')
   const module = Graphics.device.createShaderModule({ code: shaderCode })
   const pipeline = Graphics.device.createRenderPipeline({
    layout: 'auto',
@@ -127,7 +149,7 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
     module,
     entryPoint: 'f',
     targets: [{
-     format: "bgra8unorm",
+     format: Graphics.canvasSrgbFormat,
      blend: {
       color: {
        operation: 'add',
@@ -172,6 +194,7 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
   instanceMatrices.forEach((m, i) => instanceData.set(m.data, i * 16))
   const instanceBuffer = Graphics.createBuffer(instanceData, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST)
   thisGLTFGame.renderPassDefinitions.push({
+   name: mesh.name,
    vertexBuffers,
    pipeline,
    indexCount: indexArray.length,
@@ -181,14 +204,13 @@ for (const [meshIndex, instanceMatrices] of gltf.scenes[gltf.scene ?? 0].transfo
     layout: pipeline.getBindGroupLayout(0),
     entries: [
      { binding: 0, resource: { buffer: thisGLTFGame.uniformBuffer } },
-     { binding: 1, resource: gpuTexture.createView() },
-     { binding: 2, resource: gpuSampler },
+     { binding: 1, resource: texture.createView() },
+     { binding: 2, resource: sampler },
      { binding: 3, resource: { buffer: instanceBuffer } },
     ]
    }),
    indexArray
   })
-
  }
 }
 

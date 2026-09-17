@@ -30,7 +30,10 @@ for (const view of json.bufferViews) {
 }
 
 for (const accessor of json.accessors) {
+
  const view = json.bufferViews[accessor.bufferView]
+
+ /** @type {Record<number,[string,ArrayBufferConstructor,number,string,string]>} */
  const componentType = {
   5120: ['Int8', Int8Array, 1, 'i32', 'sint8'],
   5121: ['Uint8', Uint8Array, 1, 'u32', 'uint8'],
@@ -40,8 +43,7 @@ for (const accessor of json.accessors) {
   5125: ['Uint32', Uint32Array, 4, 'u32', 'uint32'],
   5126: ['Float32', Float32Array, 4, 'f32', 'float32'],
  }[accessor.componentType]
- const int = INT = k => { k = parseInt(k); if (isNaN(k)) throw 'NaN index to accessor'; return k }
- const element = (k, componentTypes = 1, index = 0) => view.data['get' + componentType[0]](accessor.byteOffset + (int(k) * componentType[2] * componentTypes) + (index * componentType[2]), true)
+
  const elementType = {
   SCALAR: [componentType[3], componentType[4], 1],
   VEC2: [`vec2<${componentType[3]}>`, `${componentType[4]}x2`, 2],
@@ -56,6 +58,17 @@ for (const accessor of json.accessors) {
  accessor.format = elementType[0]
  accessor.format2 = elementType[1]
  accessor.stride = componentType[2] * elementType[2]
+
+ if (accessor.normalized) {
+  const signed = accessor.componentType === 5120 || accessor.componentType === 5122
+  const bits = componentType[2] * 8
+  const prefix = signed ? 'snorm' : 'unorm'
+  const gpuComponents = accessor.type === 'VEC3' && componentType[2] < 4 ? 4 : elementType[2]
+  const wgslTypes = { 1: 'f32', 2: 'vec2<f32>', 3: 'vec3<f32>', 4: 'vec4<f32>' }
+  accessor.format = wgslTypes[gpuComponents]
+  accessor.format2 = `${prefix}${bits}x${gpuComponents}`
+  accessor.stride = componentType[2] * gpuComponents
+ }
 
  if (view.byteStride)
   throw "not implemented"

@@ -10,13 +10,13 @@ struct Camera {
 
 struct VertexOutput {
  @builtin(position) position: vec4<f32>,
- @location(0) uv: vec2<f32>,
+ @location(0) uv: vec2<f32>,{$1}
 };
 
 @vertex fn v({$0}, @builtin(instance_index) instanceIndex: u32) -> VertexOutput {
  var out: VertexOutput;
  out.position = camera.projection * (instances[instanceIndex] * vec4<f32>(POSITION, 1.0));
- out.uv = TEXCOORD_0;
+ out.uv = TEXCOORD_0;{$2}
  return out;
 }
 
@@ -25,5 +25,5 @@ struct VertexOutput {
  if (color.a < 0.5) {
   discard;
  }
- return color;
+ return vec4<f32>({$3}, color.a);
 }

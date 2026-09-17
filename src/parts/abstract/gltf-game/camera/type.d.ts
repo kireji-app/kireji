@@ -33,6 +33,8 @@ declare interface IGLTFGameCameraManifest
  readonly enableMSAA: boolean
  /** The width of one rendered camera pixel in HTML canvas pixels. */
  readonly pixelRatio: number
+ /** Whether or not to interpolate over the rendered camera resolution does not match the resolution of the canvas on the screen. */
+ readonly smoothCanvas: boolean
 }
 
 declare const thisGLTFGameCamera: IGLTFGameCamera

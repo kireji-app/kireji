@@ -19,6 +19,8 @@ declare interface IGLTFGame<TOwner>
  readonly async loadLevelAsync(): Promise<void>
  readonly updateUniformBuffer(): void
  readonly reactToKeyboardInput(): void
+ /** Generates all mip levels for an existing GPUTexture that already has level 0 filled and was created with RENDER_ATTACHMENT usage. */
+ readonly mip(texture): void
  /** Unpauses the game, requests pointer lock and fullscreen. @remarks **MUST** be called in response to a user gesture (like a click) to work properly. */
  readonly async playAsync(): Promise<void>
  /** Pauses the game, cancelling any pointer lock and full screen that may exist. */

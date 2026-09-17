@@ -22,8 +22,9 @@ body:has(#${thisGLTFGame.domains.join("_")}) {
 
 #${thisGLTFGame.domains.join("_")} {
  touch-action: none;
+ ${thisGLTFGame.camera.manifest.smoothCanvas ? "" : `
  image-rendering: pixelated;
- image-rendering: crisp-edges;
+ image-rendering: crisp-edges;`}
 
  body.vintage &>* {
   --d1px: 1px !important;

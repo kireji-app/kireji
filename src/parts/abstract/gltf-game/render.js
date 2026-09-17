@@ -4,8 +4,8 @@ const encoder = Graphics.device.createCommandEncoder()
 
 const pass = encoder.beginRenderPass({
  colorAttachments: [{
-  view: thisGLTFGame.msaaColorTexture.createView(),
-  resolveTarget: thisGLTFGame.offscreenContext.getCurrentTexture().createView(),
+  view: thisGLTFGame.camera.manifest.enableMSAA ? thisGLTFGame.msaaColorTexture.createView({ format: Graphics.canvasSrgbFormat }) : thisGLTFGame.offscreenContext.getCurrentTexture().createView({ format: Graphics.canvasSrgbFormat }),
+  resolveTarget: thisGLTFGame.camera.manifest.enableMSAA ? thisGLTFGame.offscreenContext.getCurrentTexture().createView({ format: Graphics.canvasSrgbFormat }) : undefined,
   clearValue: { r: 0, g: 0, b: 0, a: 0 },
   loadOp: 'clear',
   storeOp: 'store'
